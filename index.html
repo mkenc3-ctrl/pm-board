@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><script>(function(){var V="1795750188454";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><script>(function(){var V="1795927670484";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PM업무관리</title>
 <link rel="icon" href="앱/icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -796,6 +796,7 @@ body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic"
 .biz:not([open]) .bzS{display:inline}
 .biz:not([open]) .bzT{display:none}
 .biz:not([open])>summary{margin-bottom:0}
+.nsAdd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 4px}.nsAdd .btn{font-size:17px;padding:10px 18px}.nsAdd span{color:var(--sub);font-size:14px}.nsDot{background:#2f7d6b}.side .nsSide b{color:#2f7d6b}
 </style></head><body>
 <script>/* 선 아이콘: 화면의 그림 글자를 선 아이콘으로 바꿔 보여 줌 (저장 내용은 그대로) */
 (function(){
@@ -910,7 +911,7 @@ new MutationObserver(function(rs){rs.forEach(function(r){if(r.type==="characterD
 <nav class="side" id="side"></nav><div class="shade" id="shade" onclick="toggleNav(0)"></div>
 <div class="menu" id="menu" hidden>
  <button onclick="toggleMenu();calcOpen()">🔢 계산기</button>
- <button onclick="newSiteDlg.showModal();toggleMenu()">＋ 새 현장 시작</button>
+ <button onclick="nsOpen()">＋ 새 현장 추가</button>
  <button onclick="backup()">⬇ 백업 파일 받기</button>
  <button onclick="restoreFile.click()">⬆ 백업 불러오기</button>
  <button onclick="location.reload()">↻ 새로 고침 (Claude 작업 반영)</button>
@@ -928,12 +929,15 @@ new MutationObserver(function(rs){rs.forEach(function(r){if(r.type==="characterD
 <div class="mode" id="mode"></div>
 <div class="toast" id="toast"></div>
 
-<dialog id="newSiteDlg"><h2 style="font-size:21px">새 현장 시작</h2>
- <p style="color:var(--sub);font-size:15px">12단계·할 일·주의할 점·양식이 그대로 들어갑니다.</p>
- 현장 이름 <b style="color:var(--warn)">*</b><input id="nsName" placeholder="예) ○○1구역 재개발">
- 위치<input id="nsPlace" placeholder="예) 부산 ○○구 ○○동">
+<dialog id="newSiteDlg"><h2 style="font-size:21px">＋ 현장 추가하기</h2>
+ <p style="color:var(--sub);font-size:15px">단계·할 일·주의할 점·양식이 그대로 들어갑니다.</p>
+ 현장 이름 <b style="color:var(--warn)">*</b><input id="nsName" placeholder="예) 하안주공9단지">
+ 지역<input id="nsRegion" placeholder="예) 광명">
+ 종류<select id="nsKind" style="width:100%;font-size:17px;padding:8px;margin:4px 0 8px"><option value="총회대행">총회대행·개표</option><option value="정비사업">정비사업 현장</option><option value="기타">기타</option></select>
+ 메모<input id="nsPlace" placeholder="예) 2026년 정기총회 서면결의서 개표">
  <button class="btn p" onclick="addSite()">만들기</button> <button class="btn" onclick="newSiteDlg.close()">닫기</button>
- <p style="color:var(--sub);font-size:14px">만든 뒤 Claude에게 「○○구역 현장 파일 만들어줘」 하면 작업 기록이 계속 쌓입니다.</p>
+ <p class="pcOnly" style="color:var(--sub);font-size:14px">만든 뒤 Claude에게 「○○구역 현장 파일 만들어줘」 하면 작업 기록이 계속 쌓입니다.</p>
+ <p class="phoneOnly" style="color:var(--sub);font-size:14px">폰에서 만든 현장은 함께 쓰기 서버에 올라가서 사무실 PC와 다른 분 폰에도 생깁니다. 사진·메모는 「여기에 올리기」에서 이 현장을 골라 올리세요.</p>
 </dialog>
 
 <div id="lock"><form id="lockF"><div class="lk-logo">PM</div><h2>PM업무관리</h2><p>비밀번호를 넣어 주세요</p><input id="lockPw" type="password" autocomplete="current-password"><label class="lk-keep"><input type="checkbox" id="lockKeep" checked> 이 폰에서 기억하기</label><button class="btn p">열기</button><p id="lockMsg"></p></form></div>
@@ -1088,7 +1092,7 @@ async function bdLoad(){if(!BD.ready)return;var rows;try{rows=await rpc("pm_list
  var out=[];for(var i=0;i<rows.length;i++){try{var o=JSON.parse(new TextDecoder().decode(await unseal(rows[i].box)));o.id=rows[i].id;o.kind=rows[i].kind;o.at=o.at||rows[i].created_at;out.push(o)}catch(e){}}
  BD.subs=out.filter(function(o){return o.kind==="sub"});out=out.filter(function(o){return o.kind!=="sub"});BD.trash=out.filter(function(o){return o.del});out=out.filter(function(o){return!o.del});
  if(BD.seen){var nw=out.filter(function(o){return!BD.seen[o.id]&&o.by!==BD.me});if(nw.length)bdDing(nw[0].kind==="event"?"새 일정이 올라왔습니다. "+(nw[0].title||""):"새 글이 올라왔습니다. "+(nw[0].site||""))}
- BD.seen={};out.forEach(function(o){BD.seen[o.id]=1});BD.items=out;bdDraw()}
+ BD.seen={};out.forEach(function(o){BD.seen[o.id]=1});BD.items=out;bdDraw();nsSync(out)}
 function lastSeen(k){try{return localStorage.getItem("pm_seen_"+k)||""}catch(e){return""}}
 function markSeen(k){try{localStorage.setItem("pm_seen_"+k,new Date().toISOString())}catch(e){}}
 function newCnt(kind){var t=lastSeen(kind);return BD.items.filter(function(o){return o.kind===kind&&o.by!==BD.me&&(!t||o.at>t)}).length}
@@ -3085,7 +3089,7 @@ function mapView(){var L=SITES.map(function(s,i){return{s:s,i:i,q:mapQ(s)}}).fil
 function isSite(s){var c=catOf(s);return c==="정비사업 현장"||c==="보관 현장"||c==="총회대행"}
 function sido(s){if(!isSite(s))return null;var t=(s.region||"")+" "+(s.place||"");for(var i=0;i<SIDO.length;i++)if(SIDO[i][1].test(t))return SIDO[i];return null}
 var rf="";
-function overview(){bdInit();var h=toolbar()+recentAll();
+function overview(){bdInit();var h=toolbar()+recentAll()+'<div class="nsAdd"><button class="btn p" onclick="nsOpen()">＋ 현장 추가하기</button><span>오늘 간 현장이 목록에 없으면 바로 만드세요</span></div>';
  var cnt={};SITES.forEach(function(s){var d=sido(s);if(d&&catOf(s)==="정비사업 현장")cnt[d[0]]=(cnt[d[0]]||0)+1});
  h+='<div class="rlg"><button class="'+(rf?"":"on")+'" onclick="rf=\'\';render()">전체 지역</button>'+SIDO.filter(function(d){return cnt[d[0]]}).map(function(d){return'<button class="'+(rf===d[0]?"on":"")+'" style="--rc:'+d[2]+'" onclick="rf=\''+d[0]+'\';render()"><i></i>'+d[0]+' '+cnt[d[0]]+'</button>'}).join("")+'</div>';
  CATS.forEach(function(c){var list=SITES.map(function(s,i){return[s,i]}).filter(function(x){if(catOf(x[0])!==c)return false;if(!rf)return true;var d=sido(x[0]);return d&&d[0]===rf});if(!list.length)return;
@@ -3097,7 +3101,7 @@ function overview(){bdInit();var h=toolbar()+recentAll();
    '<div class="f">'+(function(){var n=sitePending(s),e=siteEvs(s)[0];return(n?'<span class="nw">새 글 '+n+'</span>':'')+(e?'<span class="ne">📅 '+esc(e.date.slice(5).replace("-","/"))+'</span>':'')})()+(opn?'<span class="w">확인 '+opn+'</span>':'')+(function(){var c=SERVER&&cntLast(s.name);return c?'<span title="최근 명부 집계 '+esc(c.d)+'">동의 '+Number(c.r).toFixed(1)+'%</span>':''})()+(s.updated?'<span>'+esc(s.updated.slice(5))+'</span>':'')+'</div></button>'});
   h+='</div>'});
  return h}
-function side(){var h='<button class="sv'+(view==="전체"?" on":"")+'" onclick="toggleNav(0);go(\'전체\')">▦ 전체 한눈에</button>';
+function side(){var h='<button class="sv'+(view==="전체"?" on":"")+'" onclick="toggleNav(0);go(\'전체\')">▦ 전체 한눈에</button><div class="sg"><span class="dot nsDot"></span>현장 추가하기</div><button class="si nsSide" onclick="nsOpen()"><b>＋ 새 현장 만들기</b><small>오늘 간 현장이 목록에 없으면 여기서</small></button>';
  CATS.forEach(function(c){var l=SITES.map(function(s,i){return[s,i]}).filter(function(x){return catOf(x[0])===c});if(!l.length)return;
   h+='<div class="sg"><span class="dot c'+CATS.indexOf(c)+'"></span>'+c+'</div>';
   l.forEach(function(x){var s=x[0],st=stOf(s),d=sido(s);h+='<button class="si'+(x[1]===cur&&view!=="전체"?" on":"")+'" onclick="pick('+x[1]+')"><b>'+(d?'<i class="sd" style="background:'+d[2]+'"></i>':'')+esc(nm(s))+'</b>'+(st?'<small>'+st.no+'단계 · '+esc(st.title)+'</small>':'')+'</button>'})});
@@ -3518,10 +3522,28 @@ function openDoc(b,folder){var f=b.dataset.f,rel=b.dataset.r==="1";
   if(navigator.clipboard)navigator.clipboard.writeText(full);return toast("파일은 사무실 PC에서 열 수 있습니다")}
  api("/api/open?mode="+(folder?"folder":"open")+"&f="+encodeURIComponent(f)).then(function(r){toast(r.ok?(folder?"폴더를 열었습니다":"여는 중입니다…"):(r.msg||"열 수 없습니다"))}).catch(function(){toast("실행기가 꺼져 있습니다")})}
 $("siteSel").onchange=function(){cur=+this.value;open=null;view="홈";depth++;history.pushState(snap(),"");render();window.scrollTo(0,0)};
-function addSite(){var n=nsName.value.trim();if(!n)return toast("현장 이름을 넣어 주세요");
- if(SITES.some(function(x){return x.name===n}))return toast("같은 이름이 있습니다");
- var o={name:n,place:nsPlace.value.trim(),current:1,outputs:[],log:[{date:today(),stage:1,text:"현장 시작"}]};
- ST.localSites.push(o);SITES.push(o);cur=SITES.length-1;save();newSiteDlg.close();go("홈");toast("새 현장을 만들었습니다")}
+// ── 현장 추가 (2026-11-29: 폰에서도 — 폰에서 만든 현장은 이 폰에 기억 + 함께 쓰기 서버 글(nsite)로 올려 PC·다른 폰이 받아 감) ──
+function nsOpen(){$("menu").hidden=true;toggleNav(0);newSiteDlg.showModal();setTimeout(function(){nsName.focus()},60)}
+function nsMake(a,by){var o={name:a.name,region:a.region||"",kind:a.kind||"총회대행",place:a.place||"",current:1,outputs:[],log:[{date:today(),stage:1,text:"현장 시작"+(by?" ("+by+")":"")}],updated:today()};if(o.kind==="기타")o.category="기타";return o}
+function phGet(){try{return JSON.parse(localStorage.getItem("pm_phsites")||"[]")}catch(e){return[]}}
+function phPut(a){try{localStorage.setItem("pm_phsites",JSON.stringify(a))}catch(e){}}
+function nsHave(n){return SITES.some(function(x){return x.name===n})}
+function addSite(){var n=nsName.value.trim().replace(/[\\/:*?"<>|]/g,"");if(!n)return toast("현장 이름을 넣어 주세요");
+ if(nsHave(n))return toast("같은 이름이 있습니다");
+ var o=nsMake({name:n,region:nsRegion.value.trim(),kind:nsKind.value,place:nsPlace.value.trim()},window.__AT?"폰":"");
+ ST.localSites.push(o);SITES.push(o);cur=SITES.length-1;save();
+ if(window.__AT){var P=phGet();P.push(o);phPut(P);if(BD.ready)bdLoad();else bdInit()}
+ newSiteDlg.close();nsName.value=nsRegion.value=nsPlace.value="";go("홈");toast("새 현장을 만들었습니다")}
+// 함께 쓰기 글을 읽을 때: 다른 기기에서 만든 현장 받기 + 이 폰에서 만든 현장 올리기
+async function nsSync(items){var add=0,P=window.__AT?phGet():[],ch=0;
+ items.forEach(function(o){var a=o.nsite;if(!a||!a.name||nsHave(a.name))return;var s=nsMake(a,(o.by||"폰")+" 폰");s.updated=String(o.at||"").slice(0,10)||today();
+  SITES.push(s);add++;if(SERVER){ST.localSites.push(s)}else if(window.__AT){P.push(Object.assign({up:1},s));ch=1}});
+ if(add&&SERVER)save();
+ if(window.__AT){for(var i=0;i<P.length;i++){var s=P[i];if(s.up)continue;
+   if(items.some(function(o){return o.nsite&&o.nsite.name===s.name})){s.up=1;ch=1;continue}
+   try{await rpc("pm_add",{kind_:"post",box_:await encJ({site:s.name,text:"[새 현장] "+nm(s)+" — 폰에서 현장을 추가했습니다"+(s.place?"\n"+s.place:""),photos:[],nsite:{name:s.name,region:s.region,kind:s.kind,place:s.place},by:BD.me||"",at:new Date().toISOString(),status:"대기"})});s.up=1;ch=1;toast("새 현장을 함께 쓰기 서버에도 올렸습니다")}catch(e){}}
+  if(ch)phPut(P)}
+ if(add){$("side").innerHTML=side();if(view==="전체")render()}}
 function backup(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(ST,null,1)],{type:"application/json"}));a.download="PM업무관리_백업_"+today()+".json";a.click();$("menu").hidden=true}
 function restore(f){if(!f)return;var r=new FileReader();r.onload=async function(){try{var d=JSON.parse(r.result);if(!d.sites)throw 0;if(!await uiConfirm("백업으로 지금 체크·메모를 바꿀까요?"))return;ST=d;save();location.reload()}catch(e){toast("백업 파일이 아닙니다")}};r.readAsText(f)}
 
@@ -3543,6 +3565,7 @@ async function publish(){var a=pubPw.value,b=pubPw2.value;
 
 // ── 시작 ──
 function boot(st){if(st&&st.sites)ST=st;ST.localSites=ST.localSites||[];
+ if(window.__AT){var L=lsGet()||{};phGet().forEach(function(s){if(!ST.localSites.some(function(x){return x.name===s.name})&&!SITES.some(function(x){return x.name===s.name}))ST.localSites.push(s);if(L.sites&&L.sites[s.name]&&!ST.sites[s.name])ST.sites[s.name]=L.sites[s.name]})}
  ST.localSites.forEach(function(s){if(!SITES.some(function(x){return x.name===s.name}))SITES.push(s)});
  SITES.forEach(function(s){var x=ST.sites[s.name];if(x&&x.current)s.current=x.current});
  try{var last=localStorage.getItem("pm_site");SITES.forEach(function(s,i){if(s.name===last)cur=i})}catch(e){}
