@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><script>(function(){var V="1796029476917";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><script>(function(){var V="1796031695860";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PM업무관리</title>
 <link rel="icon" href="앱/icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -797,6 +797,7 @@ body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic"
 .biz:not([open]) .bzT{display:none}
 .biz:not([open])>summary{margin-bottom:0}
 .nsAdd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 4px}.nsAdd .btn{font-size:17px;padding:10px 18px}.nsAdd span{color:var(--sub);font-size:14px}.nsDot{background:#2f7d6b}.side .nsSide b{color:#2f7d6b}
+.sdG{margin:16px 0 6px;font-size:16px;font-weight:700;color:var(--sub)}.sdRow{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--card,#fff);border:1px solid var(--line,#ddd);padding:8px 12px;margin:4px 0;font-size:17px}.sdRow .btn{font-size:15px;padding:6px 12px;white-space:nowrap}.sdRow.off span{color:var(--sub);text-decoration:line-through}.side .sdSide b{color:#a5462a}.sfDot{background:#3d6f8e}.side .sfSide b{color:#3d6f8e}
 </style></head><body>
 <script>/* 선 아이콘: 화면의 그림 글자를 선 아이콘으로 바꿔 보여 줌 (저장 내용은 그대로) */
 (function(){
@@ -912,6 +913,8 @@ new MutationObserver(function(rs){rs.forEach(function(r){if(r.type==="characterD
 <div class="menu" id="menu" hidden>
  <button onclick="toggleMenu();calcOpen()">🔢 계산기</button>
  <button onclick="nsOpen()">＋ 새 현장 추가</button>
+ <button onclick="$('menu').hidden=true;go('현장삭제')">－ 현장 삭제하기</button>
+ <button onclick="$('menu').hidden=true;go('직원')">👥 직원 관리 (직원 추가)</button>
  <button onclick="backup()">⬇ 백업 파일 받기</button>
  <button onclick="restoreFile.click()">⬆ 백업 불러오기</button>
  <button onclick="location.reload()">↻ 새로 고침 (Claude 작업 반영)</button>
@@ -1198,7 +1201,7 @@ function css(){if(document.getElementById("sfCss"))return;var st=document.create
  ".sfF label{display:block;font-size:14px;color:var(--sub,#555)}.sfF input,.sfF select{width:100%;box-sizing:border-box;font-size:17px;padding:8px;margin-top:2px}.sfF .sc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}.sfF .sc label{display:flex;align-items:center;gap:5px;font-size:16px;color:inherit}.sfF .sc input{width:auto}"+
  ".sfF .bt{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.sfF .bt .btn{font-size:17px;padding:10px 18px}"+
  ".sfT{width:100%;border-collapse:collapse;font-size:16px;background:var(--card,#fff)}.sfT th,.sfT td{border:1px solid var(--line,#ddd);padding:8px;text-align:left}.sfT th{background:#eef4f8}.sfT td.r{text-align:right;white-space:nowrap}.sfT tr.no td{background:#fbefe6}.sfT button{font-size:15px;padding:3px 8px;border:1px solid #9fb9c9;background:#eef4f8;cursor:pointer}"+
- ".sfMine{background:#eef4f8;border-left:4px solid #3d6f8e;padding:8px 12px;margin:10px 0;font-size:16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sfMine button{font-size:15px;padding:5px 10px;border:1px solid #9fb9c9;background:#fff;cursor:pointer}";
+ ".sfAw{background:#fbe9d9;color:#9a4b18;padding:1px 8px;font-size:14px!important}.sfG th,.sfG td{text-align:center;padding:5px 4px;font-size:14px;min-width:34px}.sfG td:first-child{text-align:left;white-space:nowrap}.sfG th.su{color:#b5542a}.sfG th.sa{color:#3d6f8e}.sfG td.k0{background:#e3f1e7}.sfG td.k1{background:#e4eef6}.sfG td.k2{background:#f3ecdc}.sfG td.k3{background:#efe6f3}.sfMine{background:#eef4f8;border-left:4px solid #3d6f8e;padding:8px 12px;margin:10px 0;font-size:16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sfMine button{font-size:15px;padding:5px 10px;border:1px solid #9fb9c9;background:#fff;cursor:pointer}";
  document.head.appendChild(st)}
 function E(s){return esc(s==null?"":String(s))}
 function staff(){return BD.ready?BD.items.filter(function(o){return o.kind==="post"&&o.staff}).sort(function(a,b){var x=a.staff,y=b.staff;return((x.out?1:0)-(y.out?1:0))||String(x.n).localeCompare(String(y.n),"ko")}):[]}
@@ -1207,7 +1210,7 @@ function mon(){return SF.m||today().slice(0,7)}
 function who(o){return(o.exp&&o.exp.who)||o.by||""}
 function exps(n,m){return BD.items.filter(function(o){return o.kind==="post"&&o.exp&&o.exp.io!=="in"&&who(o)===n&&(!m||String(o.exp.d).slice(0,7)===m)}).sort(function(a,b){return(b.exp.d+b.at).localeCompare(a.exp.d+a.at)})}
 function sum(a){return a.reduce(function(t,o){return t+(+o.exp.amt||0)},0)}
-function lastLoc(n){var a=BD.items.filter(function(o){return o.kind==="post"&&o.loc&&o.by===n}).sort(function(a,b){return String(b.loc.d).localeCompare(String(a.loc.d))});return a[0]||null}
+function lastLoc(n){var a=BD.items.filter(function(o){return o.kind==="post"&&o.loc&&(o.loc.who||o.by)===n&&!o.loc.e}).sort(function(a,b){return String(b.loc.d).localeCompare(String(a.loc.d))});return a[0]||null}
 function rd(){if(view==="직원")render()}
 function pickName(s){var i=SITES.findIndex(function(x){return nm(x)===s});if(i>=0)pick(i)}
 SF.go=function(s){pickName(s)};
@@ -1218,14 +1221,15 @@ SF.tog=function(id){SF.op[id]=!SF.op[id];rd()};
 // 사람 카드
 function card(o){var f=o.staff,m=mon(),a=exps(f.n,m),c=a.filter(function(x){return x.exp.pw==="c"}),p=a.filter(function(x){return x.exp.pw!=="c"}),cs=sum(c),unp=sum(p.filter(function(x){return!x.exp.paid})),
   nph=c.filter(function(x){return!(x.photos||[]).length}).length,lim=+f.lim||0,pc=lim?Math.round(cs/lim*100):0,ll=lastLoc(f.n),ss=f.ss||[];
- return'<div class="sfK'+(f.out?' out':'')+'"><div class="hd"><b>'+E(f.n)+'</b><span>'+E([f.rk,f.out?"퇴사":""].filter(Boolean).join(" · "))+'</span>'+(f.cd?'<span>💳 끝 '+E(f.cd)+'</span>':'')+'</div>'+
+ return'<div class="sfK'+(f.out?' out':'')+'"><div class="hd"><b>'+E(f.n)+'</b><span>'+E([f.rk,f.out?"퇴사":""].filter(Boolean).join(" · "))+'</span>'+(f.cd?'<span>💳 끝 '+E(f.cd)+'</span>':'')+(function(){var a=awayOn(f.n,today());return a?'<span class="sfAw">오늘 '+E(a.loc.k)+'</span>':''})()+'</div>'+
   '<div class="ss">'+(ss.length?ss.map(function(s){return'<button data-s="'+E(s)+'" onclick="SF.go(this.dataset.s)" title="현장 열기">📍 '+E(s)+'</button>'}).join(""):'<em>담당 현장 없음 — 「고치기」에서 고르세요</em>')+'</div>'+
   '<div class="mn">💳 이번 달 회사 카드 <b>'+won(cs)+'</b> <small>('+c.length+'건'+(lim?' · 한도 '+won(lim):'')+')</small></div>'+
   (lim?'<div class="sfBar"><u class="'+(pc>=90?'hi':'')+'" style="width:'+Math.min(100,Math.max(2,pc))+'%"></u></div><div class="nt'+(pc>=90?' w':'')+'">한도의 '+pc+'%'+(pc>=100?' — 한도를 넘었습니다':pc>=90?' — 한도에 거의 찼습니다':'')+'</div>':'')+
   (unp?'<div class="nt w">🧾 개인 돈으로 낸 경비 정산 대기 '+won(unp)+'</div>':'')+
   (nph?'<div class="nt w">📷 영수증 사진 없는 카드 사용 '+nph+'건</div>':'')+
+  lvLine(f.n)+
   (ll?'<div class="nt">📍 최근 위치 '+E(String(ll.loc.d).slice(5).replace("-","/"))+' '+E(ll.loc.k)+(ll.loc.p?' ('+E(ll.loc.p)+')':'')+'</div>':'')+
-  '<div class="ac"><button class="btn p" onclick="SF.cxOpen(\''+o.id+'\')">💳 카드 쓴 돈 적기</button><button class="btn" onclick="SF.tog(\''+o.id+'\')">📋 '+(SF.op[o.id]?'내역 닫기':'이번 달 내역')+'</button>'+
+  '<div class="ac"><button class="btn p" onclick="SF.cxOpen(\''+o.id+'\')">💳 카드 쓴 돈 적기</button><button class="btn" onclick="SF.lvOpen(\''+o.id+'\')">🗓 휴가·출장</button><button class="btn" onclick="SF.tog(\''+o.id+'\')">📋 '+(SF.op[o.id]?'내역 닫기':'이번 달 내역')+'</button>'+
   (f.m?'<a class="btn" href="tel:'+E(f.m.replace(/\D/g,""))+'">📞 전화</a>':'')+'<button class="btn" onclick="SF.edit(\''+o.id+'\')">✏ 고치기</button></div>'+
   (SF.op[o.id]?'<div class="sfX">'+(a.length?a.map(function(x){var e=x.exp;return'<div><span>'+E(String(e.d).slice(5).replace("-","/"))+' '+E(e.cat)+(x.site?' · '+E(x.site):'')+(e.memo?' — '+E(e.memo):'')+(e.pw==="c"?' <small>[회사 카드]</small>':e.paid?' <small>[정산됨]</small>':' <small>[정산 대기]</small>')+((x.photos||[]).length?' 📷':'')+'</span><b>'+won(e.amt)+'</b></div>'}).join(""):'<p class="sm">이번 달 기록이 없습니다.</p>')+'</div>':'')+
   (SF.cx&&SF.cx.id===o.id?cxForm(o):'')+'</div>'}
@@ -1248,9 +1252,11 @@ SF.view=function(){css();bdInit();
   (SF.ed?form():'')+
   '<div class="sfSum"><div><small>일하는 직원</small><b>'+act.length+'명</b></div><div><small>이번 달 회사 카드</small><b>'+won(cs)+'</b></div>'+
   '<div class="'+(unp?'w':'')+'"><small>개인 경비 정산 대기</small><b>'+won(unp)+'</b></div><div class="'+(nph?'w':'')+'"><small>영수증 사진 없는 카드 사용</small><b>'+nph+'건</b></div>'+
-  '<div class="'+(none?'w':'')+'"><small>담당자 없는 현장</small><b>'+none+'곳</b></div></div>'+
-  '<div class="sfTab"><button class="'+(SF.tab==="p"?'on':'')+'" onclick="SF.t(\'p\')">👤 직원별</button><button class="'+(SF.tab==="s"?'on':'')+'" onclick="SF.t(\'s\')">📍 현장별 담당</button></div>'+
-  (SF.tab==="s"?bySite(L):(L.length?'<div class="sfL">'+L.map(card).join("")+'</div>':'<div class="empty">아직 직원이 없습니다. 「＋ 직원 추가」를 눌러 넣어 주세요.</div>'))+'</div>'};
+  '<div class="'+(none?'w':'')+'"><small>담당자 없는 현장</small><b>'+none+'곳</b></div>'+
+  '<div><small>오늘 휴가·출장</small><b>'+act.filter(function(o){return awayOn(o.staff.n,today())}).length+'명</b></div></div>'+
+  (SF.lv?lvForm():'')+
+  '<div class="sfTab"><button class="'+(SF.tab==="p"?'on':'')+'" onclick="SF.t(\'p\')">👤 직원별</button><button class="'+(SF.tab==="v"?'on':'')+'" onclick="SF.t(\'v\')">🗓 휴가·출장</button><button class="'+(SF.tab==="s"?'on':'')+'" onclick="SF.t(\'s\')">📍 현장별 담당</button></div>'+
+  (SF.tab==="v"?lvTab(L):SF.tab==="s"?bySite(L):(L.length?'<div class="sfL">'+L.map(card).join("")+'</div>':'<div class="empty">아직 직원이 없습니다. 「＋ 직원 추가」를 눌러 넣어 주세요.</div>'))+'</div>'};
 
 // 직원 넣기·고치기
 function form(){var e=SF.ed,f=e.f,ss=f.ss||[],v=function(k){return E(f[k]||"")};
@@ -1310,6 +1316,37 @@ SF.csv=function(){var m=mon(),L=staff(),q=function(s){s=String(s==null?"":s);ret
  L.forEach(function(o){var f=o.staff;exps(f.n,m).slice().reverse().forEach(function(x){var e=x.exp;r.push([e.d,f.n,f.rk,e.pw==="c"?f.cd:"",x.site,e.cat,e.amt,e.memo,e.pw==="c"?"회사 카드":"개인 돈",e.pw==="c"?"-":e.paid?"정산됨":"정산 대기",(x.photos||[]).length?"있음":"없음"])})});
  if(r.length<2)return toast(m.replace("-","년 ")+"월 기록이 없습니다");
  var b=new Blob(["\ufeff"+r.map(function(x){return x.map(q).join(",")}).join("\r\n")],{type:"text/csv"}),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="직원별_카드사용_"+m+".csv";l.click()};
+
+// ── 🗓 휴가·출장 (기존 「📍 오늘 어디」 기록과 같은 칸: loc {d 시작, e 끝, k 종류, p 장소, who 직원}) ──
+var LVK=["🌴 휴가","✈ 출장","📚 교육","🌗 반차"],AW=/휴가|출장|교육|반차/,DW="일월화수목금토";
+function lvAll(n){return BD.items.filter(function(o){return o.kind==="post"&&o.loc&&AW.test(o.loc.k||"")&&(!n||(o.loc.who||o.by)===n)}).sort(function(a,b){return String(a.loc.d).localeCompare(String(b.loc.d))})}
+function on(o,t){return o.loc.d<=t&&(o.loc.e||o.loc.d)>=t}
+function awayOn(n,t){return lvAll(n).filter(function(o){return on(o,t)})[0]||null}
+function md(d){d=String(d||"");return(+d.slice(5,7))+"/"+(+d.slice(8,10))}
+function rng(l){return md(l.d)+(l.e&&l.e!==l.d?"~"+md(l.e):"")+" ("+DW[new Date(l.d+"T00:00:00").getDay()]+")"}
+function lvLine(n){var t=today(),a=lvAll(n).filter(function(o){return(o.loc.e||o.loc.d)>=t}).slice(0,2);if(!a.length)return"";
+ return'<div class="nt">🗓 '+a.map(function(o){return E(rng(o.loc))+' '+E(o.loc.k)+(o.loc.p?'('+E(o.loc.p)+')':'')}).join(" · ")+'</div>'}
+function lvTab(L){var act=L.filter(function(o){return!o.staff.out}),t=today(),ds=[];for(var i=0;i<14;i++)ds.push(addDays(t,i));
+ var grid='<div style="overflow-x:auto"><table class="sfT sfG"><tr><th>직원</th>'+ds.map(function(d){var w=new Date(d+"T00:00:00").getDay();return'<th class="'+(w===0?'su':w===6?'sa':'')+'">'+md(d)+'<br>'+DW[w]+'</th>'}).join("")+'</tr>'+
+  (act.length?act.map(function(o){var n=o.staff.n,a=lvAll(n);return'<tr><td><b>'+E(n)+'</b></td>'+ds.map(function(d){var x=a.filter(function(y){return on(y,d)})[0];return'<td class="'+(x?'k'+LVK.indexOf(x.loc.k):'')+'" title="'+(x?E(x.loc.k+(x.loc.p?" "+x.loc.p:"")):"")+'">'+(x?E(x.loc.k.split(" ")[0]):'')+'</td>'}).join("")+'</tr>'}).join(""):'<tr><td colspan="15">직원을 먼저 넣어 주세요</td></tr>')+'</table></div>';
+ var up=lvAll().filter(function(o){return(o.loc.e||o.loc.d)>=t});
+ return'<div class="sfTop"><button class="btn p" onclick="SF.lvOpen()">＋ 휴가·출장 넣기</button><span class="sm">🌴 휴가 · ✈ 출장 · 📚 교육 · 🌗 반차 — 앞으로 2주</span></div>'+grid+
+  '<h3 style="margin:16px 0 6px;font-size:18px">다가오는 휴가·출장</h3>'+(up.length?'<div class="sfX" style="border:0">'+up.map(function(o){var l=o.loc;return'<div><span><b>'+E(l.who||o.by)+'</b> '+E(rng(l))+' '+E(l.k)+(l.p?' — '+E(l.p):'')+'</span><button class="btn" style="font-size:14px;padding:3px 8px" onclick="SF.lvDel(\''+o.id+'\')">🗑</button></div>'}).join("")+'</div>':'<p class="sm">앞으로 잡힌 휴가·출장이 없습니다.</p>')}
+function lvForm(){var L=staff().filter(function(o){return!o.staff.out}),n=SF.lv.n||"";
+ return'<div class="sfF" id="lvF"><h3>🗓 휴가·출장 넣기</h3><div class="gr">'+
+  '<label>직원 *<select id="lv_n"><option value="">고르세요</option>'+L.map(function(o){return'<option'+(o.staff.n===n?' selected':'')+'>'+E(o.staff.n)+'</option>'}).join("")+'</select></label>'+
+  '<label>종류<select id="lv_k">'+LVK.map(function(k){return'<option>'+k+'</option>'}).join("")+'</select></label>'+
+  '<label>시작일 *<input type="date" id="lv_d" value="'+today()+'" onchange="var e=$(\'lv_e\');if(e.value<this.value)e.value=this.value"></label><label>끝나는 날 *<input type="date" id="lv_e" value="'+today()+'"></label>'+
+  '<label>장소·메모<input id="lv_p" placeholder="예) 부산 온천8구역 / 가족 여행"></label></div>'+
+  '<div class="bt"><button class="btn p" id="lvGo" onclick="SF.lvSave()">저장</button><button class="btn" onclick="SF.lv=null;SF.rd()">닫기</button></div></div>'}
+SF.lvOpen=function(id){var o=id?itOf(id):null;SF.lv={n:o&&o.staff?o.staff.n:""};rd();setTimeout(function(){var f=$("lvF");if(f)f.scrollIntoView({block:"start"})},40)};
+SF.lvSave=async function(){var g=function(k){var i=$("lv_"+k);return i?i.value.trim():""},n=g("n"),k=g("k"),d=g("d"),e=g("e")||d,p=g("p"),b=$("lvGo");
+ if(!n)return toast("직원을 골라 주세요");if(!d)return toast("날짜를 넣어 주세요");if(e<d)return toast("끝나는 날이 시작일보다 빠릅니다");if(!BD.me)return toast("올리는 사람 이름을 먼저 넣어 주세요 (맨 위 이름 칸)");
+ b.disabled=true;b.textContent="저장 중…";
+ try{await rpc("pm_add",{kind_:"post",box_:await encJ({loc:{d:d,e:e,k:k,p:p,who:n},site:sites().indexOf(p)>=0?p:"",text:"📍 "+n+" "+k+" "+rng({d:d,e:e})+(p?" — "+p:""),photos:[],by:BD.me,at:new Date().toISOString(),status:"반영",note:"📍 위치"})});
+  SF.lv=null;SF.tab="v";await bdLoad();toast(n+" 님 "+k.split(" ")[1]+" 일정을 넣었습니다");rd()}
+ catch(x){b.disabled=false;b.textContent="저장";toast("저장하지 못했습니다 — 인터넷 연결을 확인해 주세요")}};
+SF.lvDel=async function(id){if(!await uiConfirm("이 휴가·출장 일정을 지울까요? (지운 글 모음에서 되살릴 수 있습니다)"))return;try{await softDel(id);await bdLoad();toast("지웠습니다");rd()}catch(e){toast("지우지 못했습니다")}};
 
 // 첫 화면: 내 담당 현장 바로가기
 SF.mine=function(){if(!BD.ready||!BD.me)return"";var o=staff().filter(function(x){return x.staff.n===BD.me&&!x.staff.out})[0];if(!o||!(o.staff.ss||[]).length)return"";
@@ -1383,7 +1420,7 @@ async function bdLoad(){if(!BD.ready)return;var rows;try{rows=await rpc("pm_list
  BD.seen={};out.forEach(function(o){BD.seen[o.id]=1});BD.items=out;bdDraw();nsSync(out);if(window.BC)BC.tick()}
 function lastSeen(k){try{return localStorage.getItem("pm_seen_"+k)||""}catch(e){return""}}
 function markSeen(k){try{localStorage.setItem("pm_seen_"+k,new Date().toISOString())}catch(e){}}
-function newCnt(kind){var t=lastSeen(kind);return BD.items.filter(function(o){return o.kind===kind&&!o.card&&!o.staff&&o.by!==BD.me&&(!t||o.at>t)}).length}
+function newCnt(kind){var t=lastSeen(kind);return BD.items.filter(function(o){return o.kind===kind&&!o.card&&!o.staff&&!o.nsdel&&o.by!==BD.me&&(!t||o.at>t)}).length}
 function badge(kind){var n=BD.ready&&lastSeen(kind)?newCnt(kind):0;return n?'<i class="nbadge">'+n+'</i>':""}
 function bdDraw(){var ae=document.activeElement;if(MIC)return;if(ae&&(ae.id==="rpT"&&ae.value||ae.id==="edT"||ae.id==="memoT"&&ae.value))return;document.querySelectorAll("[data-bd]").forEach(function(e){e.innerHTML=badge(e.dataset.bd)});var l=$("bdList");if(l)l.innerHTML=view==="일정"?schedList():postList();var u=$("bdUp");if(u)u.innerHTML=upStrip();var rb=$("recBox");if(rb)rb.innerHTML=recentIn(S());var ra=$("recAll");if(ra)ra.innerHTML=recentAllIn();bdThumbs();if(typeof boxBdDraw==="function")boxBdDraw();if(typeof boxInbox==="function")boxInbox()}
 // 소리 알림 (화면을 열어 둔 동안)
@@ -1511,7 +1548,7 @@ function saveDraft(v){try{v?localStorage.setItem("pm_draft",v):localStorage.remo
 function retryPost(){var g=$("poGo");if(!BD.retry||!g||g.disabled)return;if(navigator.onLine===false){setTimeout(retryPost,15000);return}g.click()}
 window.addEventListener("online",function(){if(BD.retry)retryPost()});
 function fmtAt(s){var d=new Date(s);return(d.getMonth()+1)+"/"+d.getDate()+" "+p2(d.getHours())+":"+p2(d.getMinutes())}
-function postList(){var a=BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff}),q=(BD.q||"").trim().toLowerCase();if(BD.ps)a=a.filter(function(o){return(o.site||"현장 모름")===BD.ps});
+function postList(){var a=BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff&&!o.nsdel}),q=(BD.q||"").trim().toLowerCase();if(BD.ps)a=a.filter(function(o){return(o.site||"현장 모름")===BD.ps});
  if(!a.length)return'<div class="empty">아직 올린 내용이 없습니다.</div>';
  if(q){a=a.filter(function(o){return[o.site,o.text,o.by,o.note].concat((o.replies||[]).map(function(r){return r.by+" "+r.text})).join(" ").toLowerCase().indexOf(q)>=0});
   if(!a.length)return'<div class="empty">「'+esc(BD.q)+'」 들어간 글이 없습니다.</div>'}
@@ -1521,7 +1558,7 @@ function postList(){var a=BD.items.filter(function(o){return o.kind==="post"&&!o
  var cut=addDays(today(),-30),nw=a.filter(function(o){return o.status!=="반영"||(o.at||"").slice(0,10)>=cut}),old=a.filter(function(o){return nw.indexOf(o)<0});
  var PN=BD.pn||30;return pin.map(postRow).join("")+nw.slice(0,PN).map(postRow).join("")+(nw.length>PN?'<button class="btn more3" onclick="BD.pn='+(PN+30)+';bdDraw()">▾ 더 보기 ('+(nw.length-PN)+'건 더)</button>':'')+(old.length?'<details class="past"><summary>30일 지난 글 '+old.length+'건</summary>'+old.map(postRow).join("")+'</details>':'')}
 // 이 현장에 올라온 글 (현장 이름이 같거나, 반영 메모에 현장 이름이 들어간 것)
-function sitePosts(s){var n1=nm(s),n2=s.name;return BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff&&(o.site===n1||o.site===n2||(o.note||"").indexOf(n2)===0)})}
+function sitePosts(s){var n1=nm(s),n2=s.name;return BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff&&!o.nsdel&&(o.site===n1||o.site===n2||(o.note||"").indexOf(n2)===0)})}
 function siteEvs(s){var t=today(),n1=nm(s),n2=s.name;return BD.ready?evs().filter(function(e){return(e.site===n1||e.site===n2)&&e.date>=t&&!e.done}):[]}
 function sitePending(s){return BD.ready?sitePosts(s).filter(function(o){return o.status!=="반영"}).length:0}
 function goPre(v){BD.pre=nm(S());go(v)}
@@ -1535,7 +1572,7 @@ function recentIn(s){var p=BD.ready?sitePosts(s).slice(0,3):[],lg=mergedLog().sl
 var REC_OPEN=false;function recTg(d){REC_OPEN=d.open;var h=d.querySelector(".recH");if(h)h.textContent=d.open?"접기 ▲":"펼치기 ▼"}
 // 첫 화면: 모든 현장 최근 올라온 글
 function recentAll(){return'<div id="recAll">'+recentAllIn()+'</div>'}
-function recentAllIn(){if(!BD.ready)return"";var a=BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff}).slice(0,4);if(!a.length)return"";
+function recentAllIn(){if(!BD.ready)return"";var a=BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff&&!o.nsdel}).slice(0,4);if(!a.length)return"";
  var nw=a.filter(function(o){return BD.me&&(o.seen||[]).indexOf(BD.me)<0&&o.by!==BD.me}).length,fd=recFold();
  return'<div class="card rec ovrec"><h3><button class="recT" onclick="recFoldT()">🕘 최근 올라온 글 '+(nw?'<span class="chip nwc">안 본 글 '+nw+'</span>':'')+'<i>'+(fd?'펼치기 ▼':'접기 ▲')+'</i></button><button class="more" onclick="go(\'올리기\')">전체 ›</button></h3>'+(fd?'':a.map(postRowF).join(""))+'</div>'}
 function recFold(){try{return localStorage.getItem("pm_recfold")==="1"}catch(e){return false}}
@@ -1711,7 +1748,7 @@ function lgStrip(){var a=legalDue().filter(function(x){return x.due<=addDays(tod
 // ── 현장 사진첩: 올라온 글의 사진을 현장·달별로 모아 보기 ──
 var PHS="";
 function postSite(o){return o.site||(o.note&&o.note.indexOf(" → ")>0?o.note.split(" → ")[0]:"")}
-function album(){bdInit();var ps=BD.ready?BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.pm&&!o.card&&!o.staff&&(o.photos||[]).length}):[];
+function album(){bdInit();var ps=BD.ready?BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.pm&&!o.card&&!o.staff&&!o.nsdel&&(o.photos||[]).length}):[];
  var sites=[];ps.forEach(function(o){var s=postSite(o)||"현장 모름";if(sites.indexOf(s)<0)sites.push(s)});
  var a=ps.filter(function(o){return!PHS||(postSite(o)||"현장 모름")===PHS}).sort(function(x,y){return(y.at||"").localeCompare(x.at||"")});
  var n=a.reduce(function(t,o){return t+o.photos.length},0),h='<div class="bdw"><h2 class="bdh">📷 현장 사진첩</h2>'+
@@ -1916,9 +1953,9 @@ function lastSite(){try{return localStorage.getItem("pm_lastsite")||""}catch(e){
 function setLastSite(s){try{if(s&&s.indexOf("새 현장:")!==0)localStorage.setItem("pm_lastsite",s)}catch(e){}}
 // ── 📍 오늘 어디 (사무실·외근·현장·휴가·교육) ──
 var LOCK=["🏢 사무실","🚗 외근","🏗 현장","🌴 휴가","📚 교육"];
-function locToday(){var t=today(),m={};BD.items.forEach(function(o){if(o.kind==="post"&&o.loc&&o.loc.d===t&&o.by&&(!m[o.by]||(o.at||"")>(m[o.by].at||"")))m[o.by]=o});return m}
+function locToday(){var t=today(),m={};BD.items.forEach(function(o){var w=o.loc&&(o.loc.who||o.by);if(o.kind==="post"&&o.loc&&o.loc.d<=t&&(o.loc.e||o.loc.d)>=t&&w&&(!m[w]||(o.at||"")>(m[w].at||"")))m[w]=o});return m}
 function locStrip(){if(!BD.ready)return"";var m=locToday(),ks=Object.keys(m).sort(),t=today(),t14=addDays(t,14),fu=BD.items.filter(function(o){return o.kind==="post"&&o.loc&&o.loc.d>t&&o.loc.d<=t14}).sort(function(a,b){return a.loc.d.localeCompare(b.loc.d)});
- return'<div class="upn locs"><b>📍 오늘 어디</b>'+(ks.length?ks.map(function(k){var l=m[k].loc;return'<span>'+esc(k)+' · '+esc(l.k)+(l.p?' ('+esc(l.p)+')':'')+'</span>'}).join(""):'<span class="sm">아직 아무도 안 알렸습니다</span>')+(fu.length?'<span class="sm">다가오는: '+fu.slice(0,4).map(function(o){return esc(o.by)+' '+esc(o.loc.d.slice(5).replace("-","/"))+' '+esc(o.loc.k)+(o.loc.p?'('+esc(o.loc.p)+')':'')}).join(", ")+'</span>':'')+
+ return'<div class="upn locs"><b>📍 오늘 어디</b>'+(ks.length?ks.map(function(k){var l=m[k].loc;return'<span>'+esc(k)+' · '+esc(l.k)+(l.p?' ('+esc(l.p)+')':'')+'</span>'}).join(""):'<span class="sm">아직 아무도 안 알렸습니다</span>')+(fu.length?'<span class="sm">다가오는: '+fu.slice(0,4).map(function(o){return esc(o.loc.who||o.by)+' '+esc(o.loc.d.slice(5).replace("-","/"))+(o.loc.e&&o.loc.e!==o.loc.d?'~'+esc(o.loc.e.slice(5).replace("-","/")):'')+' '+esc(o.loc.k)+(o.loc.p?'('+esc(o.loc.p)+')':'')}).join(", ")+'</span>':'')+
   (BD.me?'<div class="locb">'+(BD.locO?'<label class="sm">날짜 <input type="date" id="locD" value="'+today()+'" min="'+today()+'"></label>'+LOCK.map(function(k,i){return'<button class="btn" onclick="locSet('+i+')">'+k+'</button>'}).join("")+'<button class="btn" onclick="BD.locO=0;render()">취소</button>':'<button class="btn" onclick="BD.locO=1;render()">'+(m[BD.me]?"내 위치 바꾸기":"내 위치 알리기")+'</button>')+'</div>':'')+'</div>'}
 function locMini(){if(!BD.ready)return"";var m=locToday(),ks=Object.keys(m).sort();
  return'<div class="locMini"><span class="lmT">📍 오늘</span>'+(ks.length?ks.map(function(k){var l=m[k].loc;return'<span class="lmP">'+esc(k)+' '+esc(l.k.replace(/^\S+\s/,""))+(l.p?'('+esc(l.p)+')':'')+'</span>'}).join(""):'<span class="lmP sm">아직 아무도 안 알림</span>')+
@@ -2203,7 +2240,7 @@ async function fileGet(b){var id=b.dataset.id,n=b.dataset.n;b.disabled=true;toas
 async function okEv(id){var e=itOf(id);if(!e)return;var c=strip(e);c.ok=BD.me;try{await rpc("pm_set",{id_:id,box_:await encJ(c)});toast("👍 확인했습니다");bdLoad()}catch(x){toast("바꾸지 못했습니다")}}
 // ── 글 전체 엑셀 ──
 function postCsv(){var q=function(v){v=String(v==null?"":v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
- var a=BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff});
+ var a=BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff&&!o.nsdel});
  var rows=[["올린 때","현장","쓴 사람","내용","상태","정리 메모","사진","파일","답글","확인한 분"]].concat(a.map(function(o){return[(o.at||"").slice(0,16).replace("T"," "),o.site,o.by,o.text,o.status,o.note,(o.photos||[]).length,(o.files||[]).map(function(f){return f.n}).join(" / "),(o.replies||[]).map(function(r){return r.by+": "+r.text}).join(" / "),(o.seen||[]).join(", ")]}));
  var b=new Blob(["\ufeff"+rows.map(function(r){return r.map(q).join(",")}).join("\r\n")],{type:"text/csv;charset=utf-8"}),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="올린글-"+today()+".csv";document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove()},2000);toast("글 "+a.length+"건을 엑셀 파일로 받았습니다")}
 // ── 새로 생긴 기능 안내 (바뀔 때 한 번) ──
@@ -2213,7 +2250,7 @@ function newsCard(){if(!BD.me)return"";try{if(localStorage.getItem("pm_newv")===
 // ── 장소 자동완성 (최근 쓴 장소) ──
 function placeList(){var m={},a=[];evs().slice().reverse().forEach(function(e){var p=(e.place||"").trim();if(p&&!m[p]&&p.length<40){m[p]=1;a.push(p)}});return a.slice(0,20)}
 // ── 올린 글 현장별 걸러 보기 ──
-function siteChips(){if(!BD.ready)return"";var c={};BD.items.forEach(function(o){if(o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff){var k=o.site||"현장 모름";c[k]=(c[k]||0)+1}});var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]});if(ks.length<2)return"";
+function siteChips(){if(!BD.ready)return"";var c={};BD.items.forEach(function(o){if(o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff&&!o.nsdel){var k=o.site||"현장 모름";c[k]=(c[k]||0)+1}});var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]});if(ks.length<2)return"";
  return'<div class="sch"><button class="btn'+(BD.ps?"":" on")+'" onclick="BD.ps=\'\';render()">전체</button>'+ks.map(function(k){return'<button class="btn'+(BD.ps===k?" on":"")+'" data-k="'+esc(k)+'" onclick="BD.ps=this.dataset.k;render()">'+esc(k)+' <small>'+c[k]+'</small></button>'}).join("")+'</div>'}
 // ── 일정에 자료 붙이기 (회의 자료·견적서) ──
 function pickFile(){return new Promise(function(ok){var i=document.createElement("input");i.type="file";i.accept=".pdf,.hwp,.hwpx,.xls,.xlsx,.doc,.docx,.ppt,.pptx,.txt,.zip,image/*";i.onchange=function(){ok(i.files[0]||null)};window.addEventListener("focus",function f(){setTimeout(function(){if(!i.files.length)ok(null)},1500);window.removeEventListener("focus",f)});i.click()})}
@@ -3076,9 +3113,9 @@ function evCsv(){var q=function(v){v=String(v==null?"":v);return/[",\n]/.test(v)
 function render(){
  $("siteSel").innerHTML=CATS.map(function(c){var opts=SITES.map(function(x,i){return catOf(x)===c?'<option value="'+i+'"'+(i===cur?" selected":"")+'>'+esc(nm(x))+'</option>':''}).join("");return opts?'<optgroup label="'+c+'">'+opts+'</optgroup>':''}).join("");
  $("catTag").textContent=catOf(S());$("catTag").className="cat c"+CATS.indexOf(catOf(S()));
- var BV=/^(전체|일정|올리기|연락처|명함|직원|보고서|사진|사용법|찾기|경비|비례율|주변 비례율|전국 정비사업|PM업무)$/.test(view);$("tabs").hidden=BV;$("catTag").hidden=BV;$("tabs").innerHTML=TABS.filter(function(t){return t[0]!=="전체"}).map(function(t){return'<button class="'+(t[0]===view?"on":"")+'" onclick="go(\''+t[0]+'\')"><b>'+(window.icSvg&&TABI[t[0]]?icSvg(TABI[t[0]]):t[1])+'</b>'+t[0]+'</button>'}).join("");
+ var BV=/^(전체|일정|올리기|연락처|명함|직원|현장삭제|보고서|사진|사용법|찾기|경비|비례율|주변 비례율|전국 정비사업|PM업무)$/.test(view);$("tabs").hidden=BV;$("catTag").hidden=BV;$("tabs").innerHTML=TABS.filter(function(t){return t[0]!=="전체"}).map(function(t){return'<button class="'+(t[0]===view?"on":"")+'" onclick="go(\''+t[0]+'\')"><b>'+(window.icSvg&&TABI[t[0]]?icSvg(TABI[t[0]]):t[1])+'</b>'+t[0]+'</button>'}).join("");
  $("side").innerHTML=side();$("curName").textContent=view==="전체"?"":BV?view:nm(S());
- $("main").innerHTML={전체:overview,홈:home,단계:stages,서류:docs,결과:results,기록:logs,일정:bdSched,올리기:bdPost,연락처:contacts,명함:function(){return window.BC?BC.view():""},직원:function(){return window.SF?SF.view():""},보고서:report,사진:album,사용법:help,찾기:findAll,경비:expView,비례율:rtView,"주변 비례율":rtNearView,"전국 정비사업":nzView,PM업무:pmView,집계:cntView,지도:mapView,최근문서:rcView,비교표:cmpView}[view]();bdThumbs();
+ $("main").innerHTML={전체:overview,홈:home,단계:stages,서류:docs,결과:results,기록:logs,일정:bdSched,올리기:bdPost,연락처:contacts,명함:function(){return window.BC?BC.view():""},직원:function(){return window.SF?SF.view():""},현장삭제:sdView,보고서:report,사진:album,사용법:help,찾기:findAll,경비:expView,비례율:rtView,"주변 비례율":rtNearView,"전국 정비사업":nzView,PM업무:pmView,집계:cntView,지도:mapView,최근문서:rcView,비교표:cmpView}[view]();bdThumbs();
  if(BD.pre){var ps=$(view==="일정"?"evS":"poS");if(ps){ps.value=BD.pre;BD.pre=""}}
  else if(view==="올리기"||view==="경비"){var pz=$(view==="경비"?"exS":"poS"),ls=lastSite();if(pz&&!pz.value&&ls&&[].some.call(pz.options,function(x){return x.value===ls}))pz.value=ls}
  $("backB").hidden=(depth===0&&view==="전체");
@@ -3389,7 +3426,7 @@ function overview(){bdInit();var h=toolbar()+recentAll()+'<div class="nsAdd"><bu
    '<div class="f">'+(function(){var n=sitePending(s),e=siteEvs(s)[0];return(n?'<span class="nw">새 글 '+n+'</span>':'')+(e?'<span class="ne">📅 '+esc(e.date.slice(5).replace("-","/"))+'</span>':'')})()+(opn?'<span class="w">확인 '+opn+'</span>':'')+(function(){var c=SERVER&&cntLast(s.name);return c?'<span title="최근 명부 집계 '+esc(c.d)+'">동의 '+Number(c.r).toFixed(1)+'%</span>':''})()+(s.updated?'<span>'+esc(s.updated.slice(5))+'</span>':'')+'</div></button>'});
   h+='</div>'});
  return h}
-function side(){var h='<button class="sv'+(view==="전체"?" on":"")+'" onclick="toggleNav(0);go(\'전체\')">▦ 전체 한눈에</button><div class="sg"><span class="dot nsDot"></span>현장 추가하기</div><button class="si nsSide" onclick="nsOpen()"><b>＋ 새 현장 만들기</b><small>오늘 간 현장이 목록에 없으면 여기서</small></button>';
+function side(){var h='<button class="sv'+(view==="전체"?" on":"")+'" onclick="toggleNav(0);go(\'전체\')">▦ 전체 한눈에</button><div class="sg"><span class="dot nsDot"></span>현장 추가하기</div><button class="si nsSide" onclick="nsOpen()"><b>＋ 새 현장 만들기</b><small>오늘 간 현장이 목록에 없으면 여기서</small></button><button class="si nsSide sdSide" onclick="toggleNav(0);go(\'현장삭제\')"><b>－ 현장 삭제하기</b><small>끝났거나 잘못 만든 현장 빼기 · 되살리기</small></button><div class="sg"><span class="dot sfDot"></span>직원</div><button class="si nsSide sfSide" onclick="toggleNav(0);go(\'직원\')"><b>👥 직원 관리</b><small>직원 추가 · 담당 현장 · 카드 · 휴가·출장</small></button>';
  CATS.forEach(function(c){var l=SITES.map(function(s,i){return[s,i]}).filter(function(x){return catOf(x[0])===c});if(!l.length)return;
   h+='<div class="sg"><span class="dot c'+CATS.indexOf(c)+'"></span>'+c+'</div>';
   l.forEach(function(x){var s=x[0],st=stOf(s),d=sido(s);h+='<button class="si'+(x[1]===cur&&view!=="전체"?" on":"")+'" onclick="pick('+x[1]+')"><b>'+(d?'<i class="sd" style="background:'+d[2]+'"></i>':'')+esc(nm(s))+'</b>'+(st?'<small>'+st.no+'단계 · '+esc(st.title)+'</small>':'')+'</button>'})});
@@ -3824,14 +3861,36 @@ function addSite(){var n=nsName.value.trim().replace(/[\\/:*?"<>|]/g,"");if(!n)r
  newSiteDlg.close();nsName.value=nsRegion.value=nsPlace.value="";go("홈");toast("새 현장을 만들었습니다")}
 // 함께 쓰기 글을 읽을 때: 다른 기기에서 만든 현장 받기 + 이 폰에서 만든 현장 올리기
 async function nsSync(items){var add=0,P=window.__AT?phGet():[],ch=0;
- items.forEach(function(o){var a=o.nsite;if(!a||!a.name||nsHave(a.name))return;var s=nsMake(a,(o.by||"폰")+" 폰");s.updated=String(o.at||"").slice(0,10)||today();
+ items.forEach(function(o){var a=o.nsite;if(!a||!a.name||nsHave(a.name)||isHid(a.name))return;var s=nsMake(a,(o.by||"폰")+" 폰");s.updated=String(o.at||"").slice(0,10)||today();
   SITES.push(s);add++;if(SERVER){ST.localSites.push(s)}else if(window.__AT){P.push(Object.assign({up:1},s));ch=1}});
  if(add&&SERVER)save();
  if(window.__AT){for(var i=0;i<P.length;i++){var s=P[i];if(s.up)continue;
    if(items.some(function(o){return o.nsite&&o.nsite.name===s.name})){s.up=1;ch=1;continue}
    try{await rpc("pm_add",{kind_:"post",box_:await encJ({site:s.name,text:"[새 현장] "+nm(s)+" — 폰에서 현장을 추가했습니다"+(s.place?"\n"+s.place:""),photos:[],nsite:{name:s.name,region:s.region,kind:s.kind,place:s.place},by:BD.me||"",at:new Date().toISOString(),status:"대기"})});s.up=1;ch=1;toast("새 현장을 함께 쓰기 서버에도 올렸습니다")}catch(e){}}
   if(ch)phPut(P)}
- if(add){$("side").innerHTML=side();if(view==="전체")render()}}
+ hidApply();if(add){$("side").innerHTML=side();if(view==="전체")render()}}
+// ── 현장 삭제하기 (2026-11-30): 목록에서 빼기만 함 — 서류 파일·사진·글은 그대로, 「지운 현장」에서 되살림. 함께 쓰기 글(nsdel)로 폰·PC 같이 빠짐 ──
+var HIDS=[];
+function hidNames(){var h={};(ST.hidSites||[]).forEach(function(n){h[n]=1});if(BD.ready)BD.items.forEach(function(o){if(o.kind==="post"&&o.nsdel&&o.nsdel.name)h[o.nsdel.name]=1});return h}
+function isHid(n){return!!hidNames()[n]}
+function hidApply(boot){var h=hidNames(),c=SITES[cur],ch=0;
+ for(var i=SITES.length-1;i>=0;i--){var x=SITES[i];if(h[x.name]){if(!HIDS.some(function(y){return y.name===x.name}))HIDS.push(x);SITES.splice(i,1);ch=1}}
+ if(!ch||boot)return;var j=c?SITES.indexOf(c):-1;if(j>=0)cur=j;else{cur=0;if(!/^(전체|일정|올리기|연락처|명함|직원|현장삭제|보고서|사진|사용법|찾기|경비)$/.test(view))view="전체"}
+ if($("side"))$("side").innerHTML=side();render()}
+function sdView(){var h='<div class="bdw"><h2 class="bdh">－ 현장 삭제하기</h2><p class="sm">끝났거나 잘못 만든 현장을 왼쪽 목록에서 뺍니다. <b>서류 파일·사진·올린 글은 지워지지 않고</b>, 아래 「지운 현장」에서 언제든 되살릴 수 있습니다. 함께 쓰는 폰·PC 목록에서도 같이 빠집니다.</p>';
+ CATS.forEach(function(c){var l=SITES.filter(function(x){return catOf(x)===c});if(!l.length)return;h+='<div class="sdG">'+esc(c)+'</div>'+l.map(function(x){return'<div class="sdRow"><span>'+esc(nm(x))+'</span><button class="btn" data-n="'+esc(x.name)+'" onclick="sdDel(this.dataset.n)">🗑 목록에서 빼기</button></div>'}).join("")});
+ h+='<div class="sdG">♻ 지운 현장 ('+HIDS.length+')</div>'+(HIDS.length?HIDS.map(function(x){return'<div class="sdRow off"><span>'+esc(nm(x))+'</span><button class="btn p" data-n="'+esc(x.name)+'" onclick="sdBack(this.dataset.n)">♻ 되살리기</button></div>'}).join(""):'<p class="sm">지운 현장이 없습니다.</p>');
+ return h+'</div>'}
+async function sdDel(n){var x=SITES.filter(function(y){return y.name===n})[0];if(!x)return;
+ if(!await uiConfirm("「"+nm(x)+"」 현장을 목록에서 뺄까요? 서류 파일·사진·글은 그대로 남고, 「지운 현장」에서 다시 되살릴 수 있습니다."))return;
+ ST.hidSites=(ST.hidSites||[]).filter(function(y){return y!==n}).concat([n]);save();
+ if(BD.ready){try{await rpc("pm_add",{kind_:"post",box_:await encJ({nsdel:{name:n},site:"",text:"[현장 삭제] "+nm(x)+" — 목록에서 뺐습니다",photos:[],by:BD.me||"",at:new Date().toISOString(),status:"반영",note:"🗑 현장 삭제"})});await bdLoad()}catch(e){toast("함께 쓰는 분들 목록에는 알리지 못했습니다 (이 기기에서만 빠짐)")}}
+ hidApply();if(view!=="현장삭제")go("현장삭제");else render();toast("목록에서 뺐습니다")}
+async function sdBack(n){ST.hidSites=(ST.hidSites||[]).filter(function(y){return y!==n});save();
+ var ps=BD.ready?BD.items.filter(function(o){return o.kind==="post"&&o.nsdel&&o.nsdel.name===n}):[];
+ try{for(var i=0;i<ps.length;i++)await softDel(ps[i].id)}catch(e){toast("함께 쓰는 분들 목록에는 알리지 못했습니다")}
+ var k=HIDS.findIndex(function(y){return y.name===n});if(k>=0){SITES.push(HIDS[k]);HIDS.splice(k,1)}
+ if(ps.length)await bdLoad();if($("side"))$("side").innerHTML=side();render();toast("되살렸습니다")}
 function backup(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(ST,null,1)],{type:"application/json"}));a.download="PM업무관리_백업_"+today()+".json";a.click();$("menu").hidden=true}
 function restore(f){if(!f)return;var r=new FileReader();r.onload=async function(){try{var d=JSON.parse(r.result);if(!d.sites)throw 0;if(!await uiConfirm("백업으로 지금 체크·메모를 바꿀까요?"))return;ST=d;save();location.reload()}catch(e){toast("백업 파일이 아닙니다")}};r.readAsText(f)}
 
@@ -3854,7 +3913,7 @@ async function publish(){var a=pubPw.value,b=pubPw2.value;
 // ── 시작 ──
 function boot(st){if(st&&st.sites)ST=st;ST.localSites=ST.localSites||[];
  if(window.__AT){var L=lsGet()||{};phGet().forEach(function(s){if(!ST.localSites.some(function(x){return x.name===s.name})&&!SITES.some(function(x){return x.name===s.name}))ST.localSites.push(s);if(L.sites&&L.sites[s.name]&&!ST.sites[s.name])ST.sites[s.name]=L.sites[s.name]})}
- ST.localSites.forEach(function(s){if(!SITES.some(function(x){return x.name===s.name}))SITES.push(s)});
+ ST.localSites.forEach(function(s){if(!SITES.some(function(x){return x.name===s.name}))SITES.push(s)});hidApply(1);
  SITES.forEach(function(s){var x=ST.sites[s.name];if(x&&x.current)s.current=x.current});
  try{var last=localStorage.getItem("pm_site");SITES.forEach(function(s,i){if(s.name===last)cur=i})}catch(e){}
  history.replaceState(snap(),"");render()}
