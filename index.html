@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><script>(function(){var V="1796016423781";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><script>(function(){var V="1796029476917";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PM업무관리</title>
 <link rel="icon" href="앱/icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -1176,6 +1176,150 @@ BC.csv=function(){var a=all();if(!a.length)return toast("명함이 없습니다"
  var b=new Blob(["﻿"+r.map(function(x){return x.map(q).join(",")}).join("\r\n")],{type:"text/csv"}),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="명함첩_"+today()+".csv";l.click()};
 })();
 
+// 직원 관리 (2026-11-30)
+// 직원 추가 · 담당 현장 · 법인카드 쓴 돈(월별·한도) · 개인 경비 정산 대기 · 현장별 담당자 표 · 엑셀
+// 저장: 함께 쓰기 서버 글(kind post, staff 칸) — 열쇠로 잠가서 보냄 → PC·폰·함께 쓰는 분 모두 같은 목록
+// 카드 쓴 돈은 기존 「경비」 기록(exp, 회사 카드 pw=c)을 그대로 씀. 쓴 사람은 exp.who(없으면 올린 사람)
+// 카드 번호는 끝 4자리만 받음 (전체 번호 넣지 않음)
+(function(){
+var SF=window.SF={m:"",tab:"p",ed:null,cx:null,op:{},wait:0};
+function css(){if(document.getElementById("sfCss"))return;var st=document.createElement("style");st.id="sfCss";st.textContent=
+ ".sfTop{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.sfTop .btn{font-size:18px;padding:12px 18px}"+
+ ".sfMon{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:700}.sfMon button{font-size:18px;padding:6px 12px;border:1px solid var(--line,#ccc);background:var(--card,#fff);cursor:pointer}"+
+ ".sfSum{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin:10px 0}.sfSum div{background:var(--card,#fff);border:1px solid var(--line,#ddd);border-top:3px solid #3d6f8e;padding:10px 12px}.sfSum small{display:block;color:var(--sub,#666);font-size:14px}.sfSum b{font-size:21px}.sfSum .w{border-top-color:#b5542a}.sfSum .w b{color:#b5542a}"+
+ ".sfTab{display:flex;gap:6px;margin:12px 0 8px;flex-wrap:wrap}.sfTab button{font-size:17px;padding:9px 16px;border:1px solid var(--line,#ccc);background:var(--card,#fff);cursor:pointer}.sfTab button.on{background:#3d6f8e;color:#fff;border-color:#3d6f8e}"+
+ ".sfL{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:10px}"+
+ ".sfK{background:var(--card,#fff);border:1px solid var(--line,#ddd);padding:12px 14px}.sfK.out{opacity:.55}.sfK .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.sfK .hd b{font-size:20px}.sfK .hd span{color:var(--sub,#666);font-size:15px}"+
+ ".sfK .ss{margin:8px 0;display:flex;gap:5px;flex-wrap:wrap}.sfK .ss button{font-size:14px;padding:4px 10px;border:1px solid #9fb9c9;background:#eef4f8;cursor:pointer}.sfK .ss em{font-style:normal;color:var(--sub,#888);font-size:14px}"+
+ ".sfK .mn{font-size:16px;margin:4px 0}.sfK .mn b{font-size:18px}.sfK .sfBar{height:10px;background:#e8e6e1;margin:4px 0 2px}.sfK .sfBar u{display:block;height:10px;background:#3d6f8e}.sfK .sfBar u.hi{background:#b5542a}"+
+ ".sfK .nt{font-size:14px;color:var(--sub,#666);margin:2px 0}.sfK .nt.w{color:#b5542a}.sfK .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.sfK .ac .btn,.sfK .ac a.btn{font-size:15px;padding:7px 11px}"+
+ ".sfX{margin-top:8px;border-top:1px dashed var(--line,#ccc);padding-top:6px;font-size:15px}.sfX div{display:flex;gap:6px;padding:3px 0;border-bottom:1px solid #f0eee9}.sfX div span{flex:1}.sfX div b{white-space:nowrap}"+
+ ".sfF{background:var(--card,#fff);border:2px solid #3d6f8e;padding:14px;margin:10px 0}.sfF h3{margin:0 0 8px;font-size:19px}.sfF .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 12px}"+
+ ".sfF label{display:block;font-size:14px;color:var(--sub,#555)}.sfF input,.sfF select{width:100%;box-sizing:border-box;font-size:17px;padding:8px;margin-top:2px}.sfF .sc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}.sfF .sc label{display:flex;align-items:center;gap:5px;font-size:16px;color:inherit}.sfF .sc input{width:auto}"+
+ ".sfF .bt{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.sfF .bt .btn{font-size:17px;padding:10px 18px}"+
+ ".sfT{width:100%;border-collapse:collapse;font-size:16px;background:var(--card,#fff)}.sfT th,.sfT td{border:1px solid var(--line,#ddd);padding:8px;text-align:left}.sfT th{background:#eef4f8}.sfT td.r{text-align:right;white-space:nowrap}.sfT tr.no td{background:#fbefe6}.sfT button{font-size:15px;padding:3px 8px;border:1px solid #9fb9c9;background:#eef4f8;cursor:pointer}"+
+ ".sfMine{background:#eef4f8;border-left:4px solid #3d6f8e;padding:8px 12px;margin:10px 0;font-size:16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sfMine button{font-size:15px;padding:5px 10px;border:1px solid #9fb9c9;background:#fff;cursor:pointer}";
+ document.head.appendChild(st)}
+function E(s){return esc(s==null?"":String(s))}
+function staff(){return BD.ready?BD.items.filter(function(o){return o.kind==="post"&&o.staff}).sort(function(a,b){var x=a.staff,y=b.staff;return((x.out?1:0)-(y.out?1:0))||String(x.n).localeCompare(String(y.n),"ko")}):[]}
+function sites(){return SITES.filter(function(s){return isSite(s)}).map(function(s){return nm(s)})}
+function mon(){return SF.m||today().slice(0,7)}
+function who(o){return(o.exp&&o.exp.who)||o.by||""}
+function exps(n,m){return BD.items.filter(function(o){return o.kind==="post"&&o.exp&&o.exp.io!=="in"&&who(o)===n&&(!m||String(o.exp.d).slice(0,7)===m)}).sort(function(a,b){return(b.exp.d+b.at).localeCompare(a.exp.d+a.at)})}
+function sum(a){return a.reduce(function(t,o){return t+(+o.exp.amt||0)},0)}
+function lastLoc(n){var a=BD.items.filter(function(o){return o.kind==="post"&&o.loc&&o.by===n}).sort(function(a,b){return String(b.loc.d).localeCompare(String(a.loc.d))});return a[0]||null}
+function rd(){if(view==="직원")render()}
+function pickName(s){var i=SITES.findIndex(function(x){return nm(x)===s});if(i>=0)pick(i)}
+SF.go=function(s){pickName(s)};
+SF.mv=function(d){var p=mon().split("-"),t=new Date(+p[0],+p[1]-1+d,1);SF.m=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");rd()};
+SF.t=function(t){SF.tab=t;rd()};
+SF.tog=function(id){SF.op[id]=!SF.op[id];rd()};
+
+// 사람 카드
+function card(o){var f=o.staff,m=mon(),a=exps(f.n,m),c=a.filter(function(x){return x.exp.pw==="c"}),p=a.filter(function(x){return x.exp.pw!=="c"}),cs=sum(c),unp=sum(p.filter(function(x){return!x.exp.paid})),
+  nph=c.filter(function(x){return!(x.photos||[]).length}).length,lim=+f.lim||0,pc=lim?Math.round(cs/lim*100):0,ll=lastLoc(f.n),ss=f.ss||[];
+ return'<div class="sfK'+(f.out?' out':'')+'"><div class="hd"><b>'+E(f.n)+'</b><span>'+E([f.rk,f.out?"퇴사":""].filter(Boolean).join(" · "))+'</span>'+(f.cd?'<span>💳 끝 '+E(f.cd)+'</span>':'')+'</div>'+
+  '<div class="ss">'+(ss.length?ss.map(function(s){return'<button data-s="'+E(s)+'" onclick="SF.go(this.dataset.s)" title="현장 열기">📍 '+E(s)+'</button>'}).join(""):'<em>담당 현장 없음 — 「고치기」에서 고르세요</em>')+'</div>'+
+  '<div class="mn">💳 이번 달 회사 카드 <b>'+won(cs)+'</b> <small>('+c.length+'건'+(lim?' · 한도 '+won(lim):'')+')</small></div>'+
+  (lim?'<div class="sfBar"><u class="'+(pc>=90?'hi':'')+'" style="width:'+Math.min(100,Math.max(2,pc))+'%"></u></div><div class="nt'+(pc>=90?' w':'')+'">한도의 '+pc+'%'+(pc>=100?' — 한도를 넘었습니다':pc>=90?' — 한도에 거의 찼습니다':'')+'</div>':'')+
+  (unp?'<div class="nt w">🧾 개인 돈으로 낸 경비 정산 대기 '+won(unp)+'</div>':'')+
+  (nph?'<div class="nt w">📷 영수증 사진 없는 카드 사용 '+nph+'건</div>':'')+
+  (ll?'<div class="nt">📍 최근 위치 '+E(String(ll.loc.d).slice(5).replace("-","/"))+' '+E(ll.loc.k)+(ll.loc.p?' ('+E(ll.loc.p)+')':'')+'</div>':'')+
+  '<div class="ac"><button class="btn p" onclick="SF.cxOpen(\''+o.id+'\')">💳 카드 쓴 돈 적기</button><button class="btn" onclick="SF.tog(\''+o.id+'\')">📋 '+(SF.op[o.id]?'내역 닫기':'이번 달 내역')+'</button>'+
+  (f.m?'<a class="btn" href="tel:'+E(f.m.replace(/\D/g,""))+'">📞 전화</a>':'')+'<button class="btn" onclick="SF.edit(\''+o.id+'\')">✏ 고치기</button></div>'+
+  (SF.op[o.id]?'<div class="sfX">'+(a.length?a.map(function(x){var e=x.exp;return'<div><span>'+E(String(e.d).slice(5).replace("-","/"))+' '+E(e.cat)+(x.site?' · '+E(x.site):'')+(e.memo?' — '+E(e.memo):'')+(e.pw==="c"?' <small>[회사 카드]</small>':e.paid?' <small>[정산됨]</small>':' <small>[정산 대기]</small>')+((x.photos||[]).length?' 📷':'')+'</span><b>'+won(e.amt)+'</b></div>'}).join(""):'<p class="sm">이번 달 기록이 없습니다.</p>')+'</div>':'')+
+  (SF.cx&&SF.cx.id===o.id?cxForm(o):'')+'</div>'}
+
+// 현장별 담당 표
+function bySite(L){var m=mon(),act=L.filter(function(o){return!o.staff.out}),sl=sites();
+ var cost={};BD.items.forEach(function(o){if(o.kind==="post"&&o.exp&&o.exp.io!=="in"&&String(o.exp.d).slice(0,7)===m){var k=o.site||"";cost[k]=(cost[k]||0)+(+o.exp.amt||0)}});
+ return'<table class="sfT"><tr><th>현장</th><th>담당 직원</th><th>이번 달 경비</th></tr>'+sl.map(function(s){var p=act.filter(function(o){return(o.staff.ss||[]).indexOf(s)>=0});
+  return'<tr'+(p.length?'':' class="no"')+'><td><button data-s="'+E(s)+'" onclick="SF.go(this.dataset.s)">📍 '+E(s)+'</button></td><td>'+(p.length?p.map(function(o){return E(o.staff.n)+(o.staff.rk?' <small>'+E(o.staff.rk)+'</small>':'')}).join(", "):'⚠ 담당자 없음')+'</td><td class="r">'+(cost[s]?won(cost[s]):'-')+'</td></tr>'}).join("")+
+  (cost[""]?'<tr><td>공통 · 현장 없음</td><td></td><td class="r">'+won(cost[""])+'</td></tr>':'')+'</table>'}
+
+SF.view=function(){css();bdInit();
+ if(!BD.ready){if(SF.wait++<25)setTimeout(function(){if(view==="직원")render()},800);return'<div class="bdw"><h2 class="bdh">👥 직원 관리</h2>'+bdWait()+'</div>'}
+ SF.wait=0;var L=staff(),act=L.filter(function(o){return!o.staff.out}),m=mon(),cs=0,unp=0,nph=0;
+ act.forEach(function(o){var a=exps(o.staff.n,m);a.forEach(function(x){if(x.exp.pw==="c"){cs+=+x.exp.amt||0;if(!(x.photos||[]).length)nph++}else if(!x.exp.paid)unp+=+x.exp.amt||0})});
+ var none=sites().filter(function(s){return!act.some(function(o){return(o.staff.ss||[]).indexOf(s)>=0})}).length,p=m.split("-");
+ return'<div class="bdw"><h2 class="bdh">👥 직원 관리</h2><p class="sm">직원을 넣고 <b>담당 현장</b>을 정해 두면, 누가 어느 현장을 맡았는지·이번 달 <b>법인카드로 얼마 썼는지</b>·<b>정산할 돈</b>이 한눈에 보입니다. 카드 쓴 돈은 「💳 경비」에 올린 기록과 같이 모입니다.</p>'+
+  '<div class="sfTop"><button class="btn p" onclick="SF.blank()">＋ 직원 추가</button><button class="btn" onclick="SF.csv()">📊 이번 달 카드 사용 엑셀</button><button class="btn" onclick="go(\'경비\')">💳 경비 화면</button>'+
+  '<span class="sfMon"><button onclick="SF.mv(-1)" aria-label="지난 달">◀</button>'+(+p[0])+'년 '+(+p[1])+'월<button onclick="SF.mv(1)" aria-label="다음 달">▶</button></span></div>'+
+  (SF.ed?form():'')+
+  '<div class="sfSum"><div><small>일하는 직원</small><b>'+act.length+'명</b></div><div><small>이번 달 회사 카드</small><b>'+won(cs)+'</b></div>'+
+  '<div class="'+(unp?'w':'')+'"><small>개인 경비 정산 대기</small><b>'+won(unp)+'</b></div><div class="'+(nph?'w':'')+'"><small>영수증 사진 없는 카드 사용</small><b>'+nph+'건</b></div>'+
+  '<div class="'+(none?'w':'')+'"><small>담당자 없는 현장</small><b>'+none+'곳</b></div></div>'+
+  '<div class="sfTab"><button class="'+(SF.tab==="p"?'on':'')+'" onclick="SF.t(\'p\')">👤 직원별</button><button class="'+(SF.tab==="s"?'on':'')+'" onclick="SF.t(\'s\')">📍 현장별 담당</button></div>'+
+  (SF.tab==="s"?bySite(L):(L.length?'<div class="sfL">'+L.map(card).join("")+'</div>':'<div class="empty">아직 직원이 없습니다. 「＋ 직원 추가」를 눌러 넣어 주세요.</div>'))+'</div>'};
+
+// 직원 넣기·고치기
+function form(){var e=SF.ed,f=e.f,ss=f.ss||[],v=function(k){return E(f[k]||"")};
+ return'<div class="sfF" id="sfF"><h3>'+(e.id?'✏ 직원 고치기':'＋ 직원 추가')+'</h3><div class="gr">'+
+  '<label>이름 *<input id="sf_n" value="'+v("n")+'" placeholder="예) 홍길동"></label>'+
+  '<label>직급·맡은 일<input id="sf_rk" value="'+v("rk")+'" placeholder="예) 과장 · 총회 담당"></label>'+
+  '<label>휴대폰<input id="sf_m" value="'+v("m")+'" inputmode="tel" placeholder="010-0000-0000"></label>'+
+  '<label>법인카드 끝 4자리<input id="sf_cd" value="'+v("cd")+'" inputmode="numeric" maxlength="4" placeholder="예) 1234 (전체 번호 넣지 마세요)"></label>'+
+  '<label>카드 월 한도 (원)<input id="sf_lim" value="'+(f.lim?E(f.lim):"")+'" inputmode="numeric" placeholder="예) 500000 (없으면 비움)"></label>'+
+  '<label>상태<select id="sf_out"><option value="">일하는 중</option><option value="1"'+(f.out?' selected':'')+'>퇴사</option></select></label>'+
+  '<label>메모<input id="sf_memo" value="'+v("memo")+'" placeholder="예) 월·목 현장 상주"></label></div>'+
+  '<div style="margin-top:10px;font-size:15px;font-weight:700">담당 현장 (여러 곳 고를 수 있음)</div><div class="sc">'+
+  sites().map(function(s,i){return'<label><input type="checkbox" class="sfss" value="'+E(s)+'"'+(ss.indexOf(s)>=0?' checked':'')+'> '+E(s)+'</label>'}).join("")+'</div>'+
+  '<div class="bt"><button class="btn p" id="sfSv" onclick="SF.save()">저장</button><button class="btn" onclick="SF.ed=null;SF.rd()">닫기</button>'+(e.id?'<button class="btn" onclick="SF.del(\''+e.id+'\')">🗑 지우기</button>':'')+'</div></div>'}
+SF.rd=rd;
+SF.blank=function(){SF.ed={id:null,f:{ss:[]}};rd();setTimeout(function(){var i=$("sf_n");if(i){i.scrollIntoView({block:"center"});i.focus()}},50)};
+SF.edit=function(id){var o=itOf(id);if(!o)return;SF.ed={id:id,f:Object.assign({},o.staff)};rd();setTimeout(function(){var f=$("sfF");if(f)f.scrollIntoView({block:"start"})},30)};
+SF.save=async function(){var e=SF.ed,g=function(k){var i=$("sf_"+k);return i?i.value.trim():""},f=Object.assign({},e.f);
+ ["n","rk","m","memo"].forEach(function(k){f[k]=g(k)});f.out=g("out")?1:0;
+ var cd=g("cd").replace(/\D/g,"");if(cd.length>4)return toast("카드 번호는 끝 4자리만 넣어 주세요");f.cd=cd;
+ f.lim=+(g("lim").replace(/\D/g,""))||0;f.ss=[].slice.call(document.querySelectorAll(".sfss")).filter(function(c){return c.checked}).map(function(c){return c.value});
+ var d=f.m.replace(/\D/g,"");if(d.length===11)f.m=d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7);else if(d.length===10)f.m=d.slice(0,3)+"-"+d.slice(3,6)+"-"+d.slice(6);
+ if(!f.n)return toast("이름을 넣어 주세요");
+ if(staff().some(function(o){return o.id!==e.id&&o.staff.n===f.n}))return toast("같은 이름의 직원이 이미 있습니다 (예: 홍길동B 처럼 구분해 주세요)");
+ var b=$("sfSv");if(b){b.disabled=true;b.textContent="저장 중…"}
+ var txt="👥 직원 "+f.n+(f.rk?" ("+f.rk+")":"")+(f.ss.length?" — 담당 "+f.ss.join(", "):"");
+ try{if(e.id){var o=itOf(e.id),x=strip(o||{});x.staff=f;x.text=txt;x.ed={by:BD.me||"",at:new Date().toISOString()};await rpc("pm_set",{id_:e.id,box_:await encJ(x)})}
+  else await rpc("pm_add",{kind_:"post",box_:await encJ({staff:f,site:"",text:txt,photos:[],by:BD.me||"",at:new Date().toISOString(),status:"반영",note:"👥 직원"})});
+  SF.ed=null;await bdLoad();toast("저장했습니다");rd()}
+ catch(x){if(b){b.disabled=false;b.textContent="저장"}toast("저장하지 못했습니다 — 인터넷 연결을 확인해 주세요")}};
+SF.del=async function(id){if(!await uiConfirm("이 직원을 목록에서 지울까요? 그만둔 경우에는 지우지 말고 「상태: 퇴사」로 두면 예전 카드 사용 기록과 함께 남습니다. (지운 글 모음에서 되살릴 수 있습니다)"))return;
+ try{await softDel(id);SF.ed=null;await bdLoad();toast("지웠습니다");rd()}catch(e){toast("지우지 못했습니다")}};
+
+// 카드 쓴 돈 바로 적기 (경비 기록으로 올라감, 회사 카드)
+function cxForm(o){var f=o.staff,s=(f.ss||[])[0]||"";
+ return'<div class="sfF" style="margin-top:10px"><h3>💳 '+E(f.n)+' — 카드 쓴 돈</h3><div class="gr">'+
+  '<label>날짜 *<input type="date" id="cx_d" value="'+today()+'"></label><label>금액 (원) *<input id="cx_a" inputmode="numeric" placeholder="예) 45000"></label>'+
+  '<label>구분<select id="cx_c">'+(window.EXC||["기타"]).map(function(c){return'<option>'+E(c)+'</option>'}).join("")+'</select></label>'+
+  '<label>현장<select id="cx_s"><option value="">공통 · 현장 없음</option>'+sites().map(function(x){return'<option'+(x===s?' selected':'')+'>'+E(x)+'</option>'}).join("")+'</select></label>'+
+  '<label>결제<select id="cx_w"><option value="c">회사 카드 (정산 없음)</option><option value="p">개인 돈 (정산 받을 것)</option></select></label>'+
+  '<label>내용<input id="cx_m" placeholder="예) 조합 사무실 회의 다과"></label></div>'+
+  '<label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:16px;color:inherit"><input type="checkbox" id="cx_p" style="width:auto"> 📷 영수증 사진도 붙이기</label>'+
+  '<div class="bt"><button class="btn p" id="cxGo" onclick="SF.cxSave()">올리기</button><button class="btn" onclick="SF.cx=null;SF.rd()">닫기</button></div></div>'}
+SF.cxOpen=function(id){SF.cx=SF.cx&&SF.cx.id===id?null:{id:id};rd();setTimeout(function(){var i=$("cx_a");if(i)i.focus()},50)};
+function pickFile(){return new Promise(function(ok){var i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=function(){ok(i.files&&i.files[0]||null)};i.click()})}
+SF.cxSave=async function(){var o=itOf(SF.cx&&SF.cx.id);if(!o)return;if(!BD.me)return toast("올리는 사람 이름을 먼저 넣어 주세요 (맨 위 이름 칸)");
+ var g=function(k){var i=$("cx_"+k);return i?i.value.trim():""},d=g("d"),amt=+(g("a").replace(/\D/g,"")),c=g("c"),s=g("s"),w=g("w")||"c",mm=g("m"),ph=[],b=$("cxGo");
+ if(!d||!amt)return toast("날짜와 금액을 넣어 주세요");
+ if($("cx_p")&&$("cx_p").checked){var fl=await pickFile();if(fl){b.disabled=true;b.textContent="영수증 올리는 중…";try{var bl=await shrink(fl,window.stampLab?stampLab(fl,s):"");ph.push(await rpc("pm_file_add",{box_:await seal(new Uint8Array(await bl.arrayBuffer()))}))}catch(x){toast("사진은 올리지 못했습니다")}}}
+ b.disabled=true;b.textContent="올리는 중…";var n=o.staff.n;
+ try{await rpc("pm_add",{kind_:"post",box_:await encJ({exp:{d:d,cat:c,amt:amt,memo:mm,pw:w,who:n},site:s,text:"💳 "+c+" "+won(amt)+" ("+n+")"+(mm?" — "+mm:""),photos:ph,by:BD.me,at:new Date().toISOString(),status:"반영",note:"💳 경비"})});
+  SF.cx=null;await bdLoad();toast(n+" 님 카드 사용을 올렸습니다");rd()}
+ catch(x){b.disabled=false;b.textContent="올리기";toast("올리지 못했습니다 — 인터넷 연결을 확인해 주세요")}};
+
+// 엑셀 (이번 달 직원별 사용 내역)
+SF.csv=function(){var m=mon(),L=staff(),q=function(s){s=String(s==null?"":s);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s},r=[["날짜","직원","직급","카드 끝","현장","구분","금액","내용","결제","정산","영수증 사진"]];
+ L.forEach(function(o){var f=o.staff;exps(f.n,m).slice().reverse().forEach(function(x){var e=x.exp;r.push([e.d,f.n,f.rk,e.pw==="c"?f.cd:"",x.site,e.cat,e.amt,e.memo,e.pw==="c"?"회사 카드":"개인 돈",e.pw==="c"?"-":e.paid?"정산됨":"정산 대기",(x.photos||[]).length?"있음":"없음"])})});
+ if(r.length<2)return toast(m.replace("-","년 ")+"월 기록이 없습니다");
+ var b=new Blob(["\ufeff"+r.map(function(x){return x.map(q).join(",")}).join("\r\n")],{type:"text/csv"}),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="직원별_카드사용_"+m+".csv";l.click()};
+
+// 첫 화면: 내 담당 현장 바로가기
+SF.mine=function(){if(!BD.ready||!BD.me)return"";var o=staff().filter(function(x){return x.staff.n===BD.me&&!x.staff.out})[0];if(!o||!(o.staff.ss||[]).length)return"";
+ return'<div class="sfMine"><b>👤 '+E(BD.me)+' 님 담당 현장</b>'+o.staff.ss.map(function(s){return'<button data-s="'+E(s)+'" onclick="SF.go(this.dataset.s)">📍 '+E(s)+'</button>'}).join("")+'</div>'};
+// 현장 화면: 이 현장 담당자
+SF.siteTag=function(name){if(!BD.ready)return"";var p=staff().filter(function(o){return!o.staff.out&&(o.staff.ss||[]).indexOf(name)>=0});if(!p.length)return"";
+ return'<span class="sm">👥 담당 '+p.map(function(o){return E(o.staff.n)+(o.staff.m?' <a href="tel:'+E(o.staff.m.replace(/\D/g,""))+'">📞</a>':'')}).join(", ")+'</span>'};
+SF.names=function(){return staff().filter(function(o){return!o.staff.out}).map(function(o){return o.staff.n})};
+})();
+
 
 var C=window.COMMON, SITES=(window.SITES||[]).slice(), ST={sites:{},localSites:[]}, SERVER=false;
 var view="전체", cur=0, open=null, q="", filt="전체", saveT;
@@ -1239,7 +1383,7 @@ async function bdLoad(){if(!BD.ready)return;var rows;try{rows=await rpc("pm_list
  BD.seen={};out.forEach(function(o){BD.seen[o.id]=1});BD.items=out;bdDraw();nsSync(out);if(window.BC)BC.tick()}
 function lastSeen(k){try{return localStorage.getItem("pm_seen_"+k)||""}catch(e){return""}}
 function markSeen(k){try{localStorage.setItem("pm_seen_"+k,new Date().toISOString())}catch(e){}}
-function newCnt(kind){var t=lastSeen(kind);return BD.items.filter(function(o){return o.kind===kind&&!o.card&&o.by!==BD.me&&(!t||o.at>t)}).length}
+function newCnt(kind){var t=lastSeen(kind);return BD.items.filter(function(o){return o.kind===kind&&!o.card&&!o.staff&&o.by!==BD.me&&(!t||o.at>t)}).length}
 function badge(kind){var n=BD.ready&&lastSeen(kind)?newCnt(kind):0;return n?'<i class="nbadge">'+n+'</i>':""}
 function bdDraw(){var ae=document.activeElement;if(MIC)return;if(ae&&(ae.id==="rpT"&&ae.value||ae.id==="edT"||ae.id==="memoT"&&ae.value))return;document.querySelectorAll("[data-bd]").forEach(function(e){e.innerHTML=badge(e.dataset.bd)});var l=$("bdList");if(l)l.innerHTML=view==="일정"?schedList():postList();var u=$("bdUp");if(u)u.innerHTML=upStrip();var rb=$("recBox");if(rb)rb.innerHTML=recentIn(S());var ra=$("recAll");if(ra)ra.innerHTML=recentAllIn();bdThumbs();if(typeof boxBdDraw==="function")boxBdDraw();if(typeof boxInbox==="function")boxInbox()}
 // 소리 알림 (화면을 열어 둔 동안)
@@ -1367,7 +1511,7 @@ function saveDraft(v){try{v?localStorage.setItem("pm_draft",v):localStorage.remo
 function retryPost(){var g=$("poGo");if(!BD.retry||!g||g.disabled)return;if(navigator.onLine===false){setTimeout(retryPost,15000);return}g.click()}
 window.addEventListener("online",function(){if(BD.retry)retryPost()});
 function fmtAt(s){var d=new Date(s);return(d.getMonth()+1)+"/"+d.getDate()+" "+p2(d.getHours())+":"+p2(d.getMinutes())}
-function postList(){var a=BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card}),q=(BD.q||"").trim().toLowerCase();if(BD.ps)a=a.filter(function(o){return(o.site||"현장 모름")===BD.ps});
+function postList(){var a=BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff}),q=(BD.q||"").trim().toLowerCase();if(BD.ps)a=a.filter(function(o){return(o.site||"현장 모름")===BD.ps});
  if(!a.length)return'<div class="empty">아직 올린 내용이 없습니다.</div>';
  if(q){a=a.filter(function(o){return[o.site,o.text,o.by,o.note].concat((o.replies||[]).map(function(r){return r.by+" "+r.text})).join(" ").toLowerCase().indexOf(q)>=0});
   if(!a.length)return'<div class="empty">「'+esc(BD.q)+'」 들어간 글이 없습니다.</div>'}
@@ -1377,7 +1521,7 @@ function postList(){var a=BD.items.filter(function(o){return o.kind==="post"&&!o
  var cut=addDays(today(),-30),nw=a.filter(function(o){return o.status!=="반영"||(o.at||"").slice(0,10)>=cut}),old=a.filter(function(o){return nw.indexOf(o)<0});
  var PN=BD.pn||30;return pin.map(postRow).join("")+nw.slice(0,PN).map(postRow).join("")+(nw.length>PN?'<button class="btn more3" onclick="BD.pn='+(PN+30)+';bdDraw()">▾ 더 보기 ('+(nw.length-PN)+'건 더)</button>':'')+(old.length?'<details class="past"><summary>30일 지난 글 '+old.length+'건</summary>'+old.map(postRow).join("")+'</details>':'')}
 // 이 현장에 올라온 글 (현장 이름이 같거나, 반영 메모에 현장 이름이 들어간 것)
-function sitePosts(s){var n1=nm(s),n2=s.name;return BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&(o.site===n1||o.site===n2||(o.note||"").indexOf(n2)===0)})}
+function sitePosts(s){var n1=nm(s),n2=s.name;return BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff&&(o.site===n1||o.site===n2||(o.note||"").indexOf(n2)===0)})}
 function siteEvs(s){var t=today(),n1=nm(s),n2=s.name;return BD.ready?evs().filter(function(e){return(e.site===n1||e.site===n2)&&e.date>=t&&!e.done}):[]}
 function sitePending(s){return BD.ready?sitePosts(s).filter(function(o){return o.status!=="반영"}).length:0}
 function goPre(v){BD.pre=nm(S());go(v)}
@@ -1391,7 +1535,7 @@ function recentIn(s){var p=BD.ready?sitePosts(s).slice(0,3):[],lg=mergedLog().sl
 var REC_OPEN=false;function recTg(d){REC_OPEN=d.open;var h=d.querySelector(".recH");if(h)h.textContent=d.open?"접기 ▲":"펼치기 ▼"}
 // 첫 화면: 모든 현장 최근 올라온 글
 function recentAll(){return'<div id="recAll">'+recentAllIn()+'</div>'}
-function recentAllIn(){if(!BD.ready)return"";var a=BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card}).slice(0,4);if(!a.length)return"";
+function recentAllIn(){if(!BD.ready)return"";var a=BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff}).slice(0,4);if(!a.length)return"";
  var nw=a.filter(function(o){return BD.me&&(o.seen||[]).indexOf(BD.me)<0&&o.by!==BD.me}).length,fd=recFold();
  return'<div class="card rec ovrec"><h3><button class="recT" onclick="recFoldT()">🕘 최근 올라온 글 '+(nw?'<span class="chip nwc">안 본 글 '+nw+'</span>':'')+'<i>'+(fd?'펼치기 ▼':'접기 ▲')+'</i></button><button class="more" onclick="go(\'올리기\')">전체 ›</button></h3>'+(fd?'':a.map(postRowF).join(""))+'</div>'}
 function recFold(){try{return localStorage.getItem("pm_recfold")==="1"}catch(e){return false}}
@@ -1567,7 +1711,7 @@ function lgStrip(){var a=legalDue().filter(function(x){return x.due<=addDays(tod
 // ── 현장 사진첩: 올라온 글의 사진을 현장·달별로 모아 보기 ──
 var PHS="";
 function postSite(o){return o.site||(o.note&&o.note.indexOf(" → ")>0?o.note.split(" → ")[0]:"")}
-function album(){bdInit();var ps=BD.ready?BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.pm&&!o.card&&(o.photos||[]).length}):[];
+function album(){bdInit();var ps=BD.ready?BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.pm&&!o.card&&!o.staff&&(o.photos||[]).length}):[];
  var sites=[];ps.forEach(function(o){var s=postSite(o)||"현장 모름";if(sites.indexOf(s)<0)sites.push(s)});
  var a=ps.filter(function(o){return!PHS||(postSite(o)||"현장 모름")===PHS}).sort(function(x,y){return(y.at||"").localeCompare(x.at||"")});
  var n=a.reduce(function(t,o){return t+o.photos.length},0),h='<div class="bdw"><h2 class="bdh">📷 현장 사진첩</h2>'+
@@ -1798,7 +1942,7 @@ function expMon(){return BD.expM||today().slice(0,7)}
 function won(n){return(+n||0).toLocaleString("ko-KR")+"원"}
 function expView(){bdInit();var m=expMon(),a=expAll().filter(function(o){return o.exp.d.slice(0,7)===m}),tot=0,bp={},bs={};
  var ins=a.filter(isIn),inT=ins.reduce(function(t,o){return t+(+o.exp.amt||0)},0);a=a.filter(function(o){return!isIn(o)});var all=a.concat(ins).sort(function(x,y){return(y.exp.d+y.at).localeCompare(x.exp.d+x.at)});
- var unp=0,nph=a.filter(function(o){return!(o.photos||[]).length}).length;a.forEach(function(o){var v=+o.exp.amt||0;tot+=v;if(!o.exp.paid&&o.exp.pw!=="c")unp+=v;bp[o.by||"?"]=(bp[o.by||"?"]||0)+v;var s=o.site||"공통";bs[s]=(bs[s]||0)+v});
+ var unp=0,nph=a.filter(function(o){return!(o.photos||[]).length}).length;a.forEach(function(o){var v=+o.exp.amt||0;tot+=v;if(!o.exp.paid&&o.exp.pw!=="c")unp+=v;var _w=o.exp.who||o.by||"?";bp[_w]=(bp[_w]||0)+v;var s=o.site||"공통";bs[s]=(bs[s]||0)+v});
  var sum=function(g){var ks=Object.keys(g).sort(function(x,y){return g[y]-g[x]}),mx=Math.max.apply(null,ks.map(function(k){return+g[k]||0}).concat([1]));return ks.map(function(k){return'<div class="exb"><span>'+esc(k)+'</span><i><u style="width:'+Math.max(2,Math.round((+g[k]||0)/mx*100))+'%"></u></i><b>'+won(g[k])+'</b></div>'}).join("")};
  return'<div class="bdw"><h2 class="bdh">💳 경비·영수증</h2>'+(BD.ready?'<form class="card bdf" onsubmit="expAdd(event)">'+'<div class="exOcr"><label class="btn p">📷 영수증 찍어서 자동으로 채우기<input type="file" accept="image/*" capture="environment" hidden onchange="exOcr(this)"></label><span class="sm" id="exOm">사진의 글자를 읽어 날짜·금액·가게 이름을 넣어 드립니다</span></div>'+expQuick()+
   '<label class="bdl">종류<select id="exT" onchange="exTSet()"><option value="out">💸 쓴 돈 (경비)</option><option value="in">💰 받은 돈 (입금)</option></select></label>'+
@@ -2059,7 +2203,7 @@ async function fileGet(b){var id=b.dataset.id,n=b.dataset.n;b.disabled=true;toas
 async function okEv(id){var e=itOf(id);if(!e)return;var c=strip(e);c.ok=BD.me;try{await rpc("pm_set",{id_:id,box_:await encJ(c)});toast("👍 확인했습니다");bdLoad()}catch(x){toast("바꾸지 못했습니다")}}
 // ── 글 전체 엑셀 ──
 function postCsv(){var q=function(v){v=String(v==null?"":v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
- var a=BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card});
+ var a=BD.items.filter(function(o){return o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff});
  var rows=[["올린 때","현장","쓴 사람","내용","상태","정리 메모","사진","파일","답글","확인한 분"]].concat(a.map(function(o){return[(o.at||"").slice(0,16).replace("T"," "),o.site,o.by,o.text,o.status,o.note,(o.photos||[]).length,(o.files||[]).map(function(f){return f.n}).join(" / "),(o.replies||[]).map(function(r){return r.by+": "+r.text}).join(" / "),(o.seen||[]).join(", ")]}));
  var b=new Blob(["\ufeff"+rows.map(function(r){return r.map(q).join(",")}).join("\r\n")],{type:"text/csv;charset=utf-8"}),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="올린글-"+today()+".csv";document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove()},2000);toast("글 "+a.length+"건을 엑셀 파일로 받았습니다")}
 // ── 새로 생긴 기능 안내 (바뀔 때 한 번) ──
@@ -2069,7 +2213,7 @@ function newsCard(){if(!BD.me)return"";try{if(localStorage.getItem("pm_newv")===
 // ── 장소 자동완성 (최근 쓴 장소) ──
 function placeList(){var m={},a=[];evs().slice().reverse().forEach(function(e){var p=(e.place||"").trim();if(p&&!m[p]&&p.length<40){m[p]=1;a.push(p)}});return a.slice(0,20)}
 // ── 올린 글 현장별 걸러 보기 ──
-function siteChips(){if(!BD.ready)return"";var c={};BD.items.forEach(function(o){if(o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card){var k=o.site||"현장 모름";c[k]=(c[k]||0)+1}});var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]});if(ks.length<2)return"";
+function siteChips(){if(!BD.ready)return"";var c={};BD.items.forEach(function(o){if(o.kind==="post"&&!o.exp&&!o.loc&&!o.dm&&!o.pm&&!o.card&&!o.staff){var k=o.site||"현장 모름";c[k]=(c[k]||0)+1}});var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]});if(ks.length<2)return"";
  return'<div class="sch"><button class="btn'+(BD.ps?"":" on")+'" onclick="BD.ps=\'\';render()">전체</button>'+ks.map(function(k){return'<button class="btn'+(BD.ps===k?" on":"")+'" data-k="'+esc(k)+'" onclick="BD.ps=this.dataset.k;render()">'+esc(k)+' <small>'+c[k]+'</small></button>'}).join("")+'</div>'}
 // ── 일정에 자료 붙이기 (회의 자료·견적서) ──
 function pickFile(){return new Promise(function(ok){var i=document.createElement("input");i.type="file";i.accept=".pdf,.hwp,.hwpx,.xls,.xlsx,.doc,.docx,.ppt,.pptx,.txt,.zip,image/*";i.onchange=function(){ok(i.files[0]||null)};window.addEventListener("focus",function f(){setTimeout(function(){if(!i.files.length)ok(null)},1500);window.removeEventListener("focus",f)});i.click()})}
@@ -2932,9 +3076,9 @@ function evCsv(){var q=function(v){v=String(v==null?"":v);return/[",\n]/.test(v)
 function render(){
  $("siteSel").innerHTML=CATS.map(function(c){var opts=SITES.map(function(x,i){return catOf(x)===c?'<option value="'+i+'"'+(i===cur?" selected":"")+'>'+esc(nm(x))+'</option>':''}).join("");return opts?'<optgroup label="'+c+'">'+opts+'</optgroup>':''}).join("");
  $("catTag").textContent=catOf(S());$("catTag").className="cat c"+CATS.indexOf(catOf(S()));
- var BV=/^(전체|일정|올리기|연락처|명함|보고서|사진|사용법|찾기|경비|비례율|주변 비례율|전국 정비사업|PM업무)$/.test(view);$("tabs").hidden=BV;$("catTag").hidden=BV;$("tabs").innerHTML=TABS.filter(function(t){return t[0]!=="전체"}).map(function(t){return'<button class="'+(t[0]===view?"on":"")+'" onclick="go(\''+t[0]+'\')"><b>'+(window.icSvg&&TABI[t[0]]?icSvg(TABI[t[0]]):t[1])+'</b>'+t[0]+'</button>'}).join("");
+ var BV=/^(전체|일정|올리기|연락처|명함|직원|보고서|사진|사용법|찾기|경비|비례율|주변 비례율|전국 정비사업|PM업무)$/.test(view);$("tabs").hidden=BV;$("catTag").hidden=BV;$("tabs").innerHTML=TABS.filter(function(t){return t[0]!=="전체"}).map(function(t){return'<button class="'+(t[0]===view?"on":"")+'" onclick="go(\''+t[0]+'\')"><b>'+(window.icSvg&&TABI[t[0]]?icSvg(TABI[t[0]]):t[1])+'</b>'+t[0]+'</button>'}).join("");
  $("side").innerHTML=side();$("curName").textContent=view==="전체"?"":BV?view:nm(S());
- $("main").innerHTML={전체:overview,홈:home,단계:stages,서류:docs,결과:results,기록:logs,일정:bdSched,올리기:bdPost,연락처:contacts,명함:function(){return window.BC?BC.view():""},보고서:report,사진:album,사용법:help,찾기:findAll,경비:expView,비례율:rtView,"주변 비례율":rtNearView,"전국 정비사업":nzView,PM업무:pmView,집계:cntView,지도:mapView,최근문서:rcView,비교표:cmpView}[view]();bdThumbs();
+ $("main").innerHTML={전체:overview,홈:home,단계:stages,서류:docs,결과:results,기록:logs,일정:bdSched,올리기:bdPost,연락처:contacts,명함:function(){return window.BC?BC.view():""},직원:function(){return window.SF?SF.view():""},보고서:report,사진:album,사용법:help,찾기:findAll,경비:expView,비례율:rtView,"주변 비례율":rtNearView,"전국 정비사업":nzView,PM업무:pmView,집계:cntView,지도:mapView,최근문서:rcView,비교표:cmpView}[view]();bdThumbs();
  if(BD.pre){var ps=$(view==="일정"?"evS":"poS");if(ps){ps.value=BD.pre;BD.pre=""}}
  else if(view==="올리기"||view==="경비"){var pz=$(view==="경비"?"exS":"poS"),ls=lastSite();if(pz&&!pz.value&&ls&&[].some.call(pz.options,function(x){return x.value===ls}))pz.value=ls}
  $("backB").hidden=(depth===0&&view==="전체");
@@ -2984,7 +3128,7 @@ function openRoot(){api("/api/open?mode=open&f="+encodeURIComponent("문서함")
 function toolbar(){var pc=!window.__AT,G=[],T=function(on,ic,lb,cls,extra){return'<button class="tool'+(cls?' '+cls:'')+'" onclick="'+on+'"><b>'+ic+'</b>'+lb+(extra||'')+'</button>'};
  var v=siteIdx(/투·개표/),k=siteIdx(/기타 서류/);
  G.push(["📅 일정·소통",[T("go('일정')","📅","일정","",'<span data-bd="event">'+badge('event')+'</span>'),T("go('올리기')","📮","여기에 올리기","",'<span data-bd="post">'+badge('post')+'</span>'),T("go('보고서')","🗒","주간 보고"),T("goAlbum()","📷","사진첩"),T("pmGo('todo')","📝","회의록→<wbr>할&nbsp;일")]]);
- G.push(["🗂 PM 업무",[T("pmGo('ctr')","📑","계약·용역"),T("pmGo('mtg')","🏛","총회·이사회"),T("pmGo('due')","⏰","인허가 기한"),T("pmGo('cmp')","🙋","민원·문의")]]);
+ G.push(["🗂 PM 업무",[T("go('직원')","👥","직원·담당·카드"),T("pmGo('ctr')","📑","계약·용역"),T("pmGo('mtg')","🏛","총회·이사회"),T("pmGo('due')","⏰","인허가 기한"),T("pmGo('cmp')","🙋","민원·문의")]]);
  G.push(["💰 돈·사업성",[T("go('경비')","💳","경비"),T("pmGo('fund')","🏦","자금 계획"),T("go('비례율')","🧮","비례율 계산","rtTool"),T("go('주변 비례율')","📍","주변 비례율","rtTool"),T("calcOpen()","🔢","계산기")]]);
  G.push(["📍 현장 한눈에",[T("go('지도')","🗺","현장 지도"),T("go('비교표')","📊","현장 비교표"),T("go('전국 정비사업')","🧭","전국 정비사업")].concat(v>=0?[T("pick("+v+")","🗳","투·개표")]:[])]);
  G.push(["📁 문서·서식·연락처",[T("go('서류',1)","🔍","서류 찾기")].concat(pc?[T("RECENT=null;go('최근문서')","🆕","최근 문서"),T("openRoot()","🗂","문서함")]:[]).concat(['<a class="tool" href="서식함/index.html"><b>📄</b>서식함</a>',T("go('명함')","📇","명함 관리"),T("go('연락처')","📞","연락처")]).concat(k>=0?[T("pick("+k+")","🏢","회사 명함")]:[]).concat([T("go('사용법')","❓","사용법")])]);
@@ -3233,7 +3377,7 @@ function mapView(){var L=SITES.map(function(s,i){return{s:s,i:i,q:mapQ(s)}}).fil
 function isSite(s){var c=catOf(s);return c==="정비사업 현장"||c==="보관 현장"||c==="총회대행"}
 function sido(s){if(!isSite(s))return null;var t=(s.region||"")+" "+(s.place||"");for(var i=0;i<SIDO.length;i++)if(SIDO[i][1].test(t))return SIDO[i];return null}
 var rf="";
-function overview(){bdInit();var h=toolbar()+recentAll()+'<div class="nsAdd"><button class="btn p" onclick="nsOpen()">＋ 현장 추가하기</button><span>오늘 간 현장이 목록에 없으면 바로 만드세요</span></div>';
+function overview(){bdInit();var h=toolbar()+recentAll()+'<div class="nsAdd"><button class="btn p" onclick="nsOpen()">＋ 현장 추가하기</button><span>오늘 간 현장이 목록에 없으면 바로 만드세요</span></div>'+(window.SF?SF.mine():'');
  var cnt={};SITES.forEach(function(s){var d=sido(s);if(d&&catOf(s)==="정비사업 현장")cnt[d[0]]=(cnt[d[0]]||0)+1});
  h+='<div class="rlg"><button class="'+(rf?"":"on")+'" onclick="rf=\'\';render()">전체 지역</button>'+SIDO.filter(function(d){return cnt[d[0]]}).map(function(d){return'<button class="'+(rf===d[0]?"on":"")+'" style="--rc:'+d[2]+'" onclick="rf=\''+d[0]+'\';render()"><i></i>'+d[0]+' '+cnt[d[0]]+'</button>'}).join("")+'</div>';
  CATS.forEach(function(c){var list=SITES.map(function(s,i){return[s,i]}).filter(function(x){if(catOf(x[0])!==c)return false;if(!rf)return true;var d=sido(x[0]);return d&&d[0]===rf});if(!list.length)return;
@@ -3604,7 +3748,7 @@ function shTo(n){var k=S().name,L=SHBG[k];if(!L)return;SHI[k]=n;var h=document.q
 function shGo(d){var k=S().name,L=SHBG[k];if(!L||L.length<2)return;shTo(((SHI[k]||0)+d+L.length)%L.length)}
 function shStart(){clearInterval(SHT);SHT=setInterval(function(){if(!document.querySelector(".siteHero .shSl")){clearInterval(SHT);return}if(!document.hidden)shGo(1)},7000)}
 function shTs(e){SHX=e.touches[0].clientX}function shTe(e){var dx=e.changedTouches[0].clientX-SHX;if(Math.abs(dx)>50)shGo(dx<0?1:-1)}
-function home(){var s=S(),st=stage(s.current||1),c=SS().chk,h="";
+function home(){var s=S(),st=stage(s.current||1),c=SS().chk,h="";if(window.SF&&BD.ready){var _t=SF.siteTag(nm(s));if(_t)h='<div style="margin:4px 0 8px">'+_t+'</div>'}
  if(s.kind==="공동주택 사전진단"&&window.PJD)return PJD.view(s); // 모듈/공동주택사전진단
  if(s.kind==="투개표 프로그램"&&window.__AT)return omrPhone(s);
  if(s.kind==="투개표 프로그램"&&!window.__AT)return omrView()+'<p class="omrNote">예전 업체 프로그램(omr.exe)·스캐너 드라이버·판독 설정은 위쪽 <b>「서류」</b> 탭에 있습니다.</p>';
