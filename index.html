@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><script>(function(){var V="1796034098575";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><script>(function(){var V="1796036434539";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PM업무관리</title>
 <link rel="icon" href="앱/icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -1201,7 +1201,7 @@ function css(){if(document.getElementById("sfCss"))return;var st=document.create
  ".sfF label{display:block;font-size:14px;color:var(--sub,#555)}.sfF input,.sfF select{width:100%;box-sizing:border-box;font-size:17px;padding:8px;margin-top:2px}.sfF .sc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}.sfF .sc label{display:flex;align-items:center;gap:5px;font-size:16px;color:inherit}.sfF .sc input{width:auto}"+
  ".sfF .bt{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.sfF .bt .btn{font-size:17px;padding:10px 18px}"+
  ".sfT{width:100%;border-collapse:collapse;font-size:16px;background:var(--card,#fff)}.sfT th,.sfT td{border:1px solid var(--line,#ddd);padding:8px;text-align:left}.sfT th{background:#eef4f8}.sfT td.r{text-align:right;white-space:nowrap}.sfT tr.no td{background:#fbefe6}.sfT button{font-size:15px;padding:3px 8px;border:1px solid #9fb9c9;background:#eef4f8;cursor:pointer}"+
- ".sfAw{background:#fbe9d9;color:#9a4b18;padding:1px 8px;font-size:14px!important}.sfG th,.sfG td{text-align:center;padding:5px 4px;font-size:14px;min-width:34px}.sfG td:first-child{text-align:left;white-space:nowrap}.sfG th.su{color:#b5542a}.sfG th.sa{color:#3d6f8e}.sfG td.k0{background:#e3f1e7}.sfG td.k1{background:#e4eef6}.sfG td.k2{background:#f3ecdc}.sfG td.k3{background:#efe6f3}.sfMine{background:#eef4f8;border-left:4px solid #3d6f8e;padding:8px 12px;margin:10px 0;font-size:16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sfMine button{font-size:15px;padding:5px 10px;border:1px solid #9fb9c9;background:#fff;cursor:pointer}";
+ ".sfAw{background:#fbe9d9;color:#9a4b18;padding:1px 8px;font-size:14px!important}.sfG th,.sfG td{text-align:center;padding:5px 4px;font-size:14px;min-width:34px}.sfG td:first-child{text-align:left;white-space:nowrap}.sfG th.su{color:#b5542a}.sfG th.sa{color:#3d6f8e}.sfG td.k0{background:#e3f1e7}.sfG td.k1{background:#e4eef6}.sfG td.k2{background:#f3ecdc}.sfG td.k3{background:#efe6f3}.sfG td.k4{background:#f6e3e3}.sfMine{background:#eef4f8;border-left:4px solid #3d6f8e;padding:8px 12px;margin:10px 0;font-size:16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sfMine button{font-size:15px;padding:5px 10px;border:1px solid #9fb9c9;background:#fff;cursor:pointer}";
  document.head.appendChild(st)}
 function E(s){return esc(s==null?"":String(s))}
 function staff(){return BD.ready?BD.items.filter(function(o){return o.kind==="post"&&o.staff}).sort(function(a,b){var x=a.staff,y=b.staff;return((x.out?1:0)-(y.out?1:0))||String(x.n).localeCompare(String(y.n),"ko")}):[]}
@@ -1227,7 +1227,7 @@ function card(o){var f=o.staff,m=mon(),a=exps(f.n,m),c=a.filter(function(x){retu
   (lim?'<div class="sfBar"><u class="'+(pc>=90?'hi':'')+'" style="width:'+Math.min(100,Math.max(2,pc))+'%"></u></div><div class="nt'+(pc>=90?' w':'')+'">한도의 '+pc+'%'+(pc>=100?' — 한도를 넘었습니다':pc>=90?' — 한도에 거의 찼습니다':'')+'</div>':'')+
   (unp?'<div class="nt w">🧾 개인 돈으로 낸 경비 정산 대기 '+won(unp)+'</div>':'')+
   (nph?'<div class="nt w">📷 영수증 사진 없는 카드 사용 '+nph+'건</div>':'')+
-  lvLine(f.n)+
+  alLine(f)+lvLine(f.n)+
   (ll?'<div class="nt">📍 최근 위치 '+E(String(ll.loc.d).slice(5).replace("-","/"))+' '+E(ll.loc.k)+(ll.loc.p?' ('+E(ll.loc.p)+')':'')+'</div>':'')+
   '<div class="ac"><button class="btn p" onclick="SF.cxOpen(\''+o.id+'\')">💳 카드 쓴 돈 적기</button><button class="btn" onclick="SF.lvOpen(\''+o.id+'\')">🗓 휴가·출장</button><button class="btn" onclick="SF.tog(\''+o.id+'\')">📋 '+(SF.op[o.id]?'내역 닫기':'이번 달 내역')+'</button>'+
   (f.m?'<a class="btn" href="tel:'+E(f.m.replace(/\D/g,""))+'">📞 전화</a>':'')+'<button class="btn" onclick="SF.edit(\''+o.id+'\')">✏ 고치기</button></div>'+
@@ -1267,7 +1267,10 @@ function form(){var e=SF.ed,f=e.f,ss=f.ss||[],v=function(k){return E(f[k]||"")};
   '<label>법인카드 끝 4자리<input id="sf_cd" value="'+v("cd")+'" inputmode="numeric" maxlength="4" placeholder="예) 1234 (전체 번호 넣지 마세요)"></label>'+
   '<label>카드 월 한도 (원)<input id="sf_lim" value="'+(f.lim?E(f.lim):"")+'" inputmode="numeric" placeholder="예) 500000 (없으면 비움)"></label>'+
   '<label>상태<select id="sf_out"><option value="">일하는 중</option><option value="1"'+(f.out?' selected':'')+'>퇴사</option></select></label>'+
-  '<label>메모<input id="sf_memo" value="'+v("memo")+'" placeholder="예) 월·목 현장 상주"></label></div>'+
+  '<label>메모<input id="sf_memo" value="'+v("memo")+'" placeholder="예) 월·목 현장 상주"></label>'+
+  '<label>입사일 (연차 자동 계산)<input type="date" id="sf_jd" value="'+v("jd")+'"></label>'+
+  '<label>올해 연차 일수<input id="sf_al" value="'+(f.al?E(f.al):"")+'" inputmode="decimal" placeholder="비우면 입사일로 계산 (예: 15)"></label>'+
+  '<label>앱 쓰기 전 올해 쓴 연차<input id="sf_alu" value="'+(f.alu?E(f.alu):"")+'" inputmode="decimal" placeholder="예) 3 또는 2.5"></label></div>'+
   '<div style="margin-top:10px;font-size:15px;font-weight:700">담당 현장 (여러 곳 고를 수 있음)</div><div class="sc">'+
   sites().map(function(s,i){return'<label><input type="checkbox" class="sfss" value="'+E(s)+'"'+(ss.indexOf(s)>=0?' checked':'')+'> '+E(s)+'</label>'}).join("")+'</div>'+
   '<div class="bt"><button class="btn p" id="sfSv" onclick="SF.save()">저장</button><button class="btn" onclick="SF.ed=null;SF.rd()">닫기</button>'+(e.id?'<button class="btn" onclick="SF.del(\''+e.id+'\')">🗑 지우기</button>':'')+'</div></div>'}
@@ -1275,7 +1278,8 @@ SF.rd=rd;
 SF.blank=function(){SF.ed={id:null,f:{ss:[]}};rd();setTimeout(function(){var i=$("sf_n");if(i){i.scrollIntoView({block:"center"});i.focus()}},50)};
 SF.edit=function(id){var o=itOf(id);if(!o)return;SF.ed={id:id,f:Object.assign({},o.staff)};rd();setTimeout(function(){var f=$("sfF");if(f)f.scrollIntoView({block:"start"})},30)};
 SF.save=async function(){var e=SF.ed,g=function(k){var i=$("sf_"+k);return i?i.value.trim():""},f=Object.assign({},e.f);
- ["n","rk","m","memo"].forEach(function(k){f[k]=g(k)});f.out=g("out")?1:0;
+ ["n","rk","m","memo","jd"].forEach(function(k){f[k]=g(k)});f.out=g("out")?1:0;
+ var nb=function(x){x=parseFloat(String(x).replace(/[^\d.]/g,""));return isFinite(x)?Math.round(x*2)/2:0};f.al=nb(g("al"));f.alu=nb(g("alu"));if(f.al>40)return toast("연차 일수를 다시 확인해 주세요");
  var cd=g("cd").replace(/\D/g,"");if(cd.length>4)return toast("카드 번호는 끝 4자리만 넣어 주세요");f.cd=cd;
  f.lim=+(g("lim").replace(/\D/g,""))||0;f.ss=[].slice.call(document.querySelectorAll(".sfss")).filter(function(c){return c.checked}).map(function(c){return c.value});
  var d=f.m.replace(/\D/g,"");if(d.length===11)f.m=d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7);else if(d.length===10)f.m=d.slice(0,3)+"-"+d.slice(3,6)+"-"+d.slice(6);
@@ -1318,7 +1322,7 @@ SF.csv=function(){var m=mon(),L=staff(),q=function(s){s=String(s==null?"":s);ret
  var b=new Blob(["\ufeff"+r.map(function(x){return x.map(q).join(",")}).join("\r\n")],{type:"text/csv"}),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="직원별_카드사용_"+m+".csv";l.click()};
 
 // ── 🗓 휴가·출장 (기존 「📍 오늘 어디」 기록과 같은 칸: loc {d 시작, e 끝, k 종류, p 장소, who 직원}) ──
-var LVK=["🌴 휴가","✈ 출장","📚 교육","🌗 반차"],AW=/휴가|출장|교육|반차/,DW="일월화수목금토";
+var LVK=["🌴 휴가","✈ 출장","📚 교육","🌗 반차","🎉 경조·공가"],AW=/휴가|출장|교육|반차|경조|공가/,DW="일월화수목금토";
 function lvAll(n){return BD.items.filter(function(o){return o.kind==="post"&&o.loc&&AW.test(o.loc.k||"")&&(!n||(o.loc.who||o.by)===n)}).sort(function(a,b){return String(a.loc.d).localeCompare(String(b.loc.d))})}
 function on(o,t){return o.loc.d<=t&&(o.loc.e||o.loc.d)>=t}
 function awayOn(n,t){return lvAll(n).filter(function(o){return on(o,t)})[0]||null}
@@ -1330,8 +1334,8 @@ function lvTab(L){var act=L.filter(function(o){return!o.staff.out}),t=today(),ds
  var grid='<div style="overflow-x:auto"><table class="sfT sfG"><tr><th>직원</th>'+ds.map(function(d){var w=new Date(d+"T00:00:00").getDay();return'<th class="'+(w===0?'su':w===6?'sa':'')+'">'+md(d)+'<br>'+DW[w]+'</th>'}).join("")+'</tr>'+
   (act.length?act.map(function(o){var n=o.staff.n,a=lvAll(n);return'<tr><td><b>'+E(n)+'</b></td>'+ds.map(function(d){var x=a.filter(function(y){return on(y,d)})[0];return'<td class="'+(x?'k'+LVK.indexOf(x.loc.k):'')+'" title="'+(x?E(x.loc.k+(x.loc.p?" "+x.loc.p:"")):"")+'">'+(x?E(x.loc.k.split(" ")[0]):'')+'</td>'}).join("")+'</tr>'}).join(""):'<tr><td colspan="15">직원을 먼저 넣어 주세요</td></tr>')+'</table></div>';
  var up=lvAll().filter(function(o){return(o.loc.e||o.loc.d)>=t});
- return'<div class="sfTop"><button class="btn p" onclick="SF.lvOpen()">＋ 휴가·출장 넣기</button><span class="sm">🌴 휴가 · ✈ 출장 · 📚 교육 · 🌗 반차 — 앞으로 2주</span></div>'+grid+
-  '<h3 style="margin:16px 0 6px;font-size:18px">다가오는 휴가·출장</h3>'+(up.length?'<div class="sfX" style="border:0">'+up.map(function(o){var l=o.loc;return'<div><span><b>'+E(l.who||o.by)+'</b> '+E(rng(l))+' '+E(l.k)+(l.p?' — '+E(l.p):'')+'</span><button class="btn" style="font-size:14px;padding:3px 8px" onclick="SF.lvDel(\''+o.id+'\')">🗑</button></div>'}).join("")+'</div>':'<p class="sm">앞으로 잡힌 휴가·출장이 없습니다.</p>')}
+ return'<div class="sfTop"><button class="btn p" onclick="SF.lvOpen()">＋ 휴가·출장 넣기</button><span class="sm">🌴 휴가 · ✈ 출장 · 📚 교육 · 🌗 반차 · 🎉 경조·공가 — 앞으로 2주 (휴가·반차만 연차에서 뺌)</span></div>'+grid+
+  alTab(L)+'<h3 style="margin:16px 0 6px;font-size:18px">다가오는 휴가·출장</h3>'+(up.length?'<div class="sfX" style="border:0">'+up.map(function(o){var l=o.loc;return'<div><span><b>'+E(l.who||o.by)+'</b> '+E(rng(l))+' '+E(l.k)+(l.p?' — '+E(l.p):'')+'</span><button class="btn" style="font-size:14px;padding:3px 8px" onclick="SF.lvDel(\''+o.id+'\')">🗑</button></div>'}).join("")+'</div>':'<p class="sm">앞으로 잡힌 휴가·출장이 없습니다.</p>')}
 function lvForm(){var L=staff().filter(function(o){return!o.staff.out}),n=SF.lv.n||"";
  return'<div class="sfF" id="lvF"><h3>🗓 휴가·출장 넣기</h3><div class="gr">'+
   '<label>직원 *<select id="lv_n"><option value="">고르세요</option>'+L.map(function(o){return'<option'+(o.staff.n===n?' selected':'')+'>'+E(o.staff.n)+'</option>'}).join("")+'</select></label>'+
@@ -1347,6 +1351,22 @@ SF.lvSave=async function(){var g=function(k){var i=$("lv_"+k);return i?i.value.t
   SF.lv=null;SF.tab="v";await bdLoad();toast(n+" 님 "+k.split(" ")[1]+" 일정을 넣었습니다");rd()}
  catch(x){b.disabled=false;b.textContent="저장";toast("저장하지 못했습니다 — 인터넷 연결을 확인해 주세요")}};
 SF.lvDel=async function(id){if(!await uiConfirm("이 휴가·출장 일정을 지울까요? (지운 글 모음에서 되살릴 수 있습니다)"))return;try{await softDel(id);await bdLoad();toast("지웠습니다");rd()}catch(e){toast("지우지 못했습니다")}};
+
+// ── 🌴 연차 (올해 1/1~12/31 기준 · 휴가는 평일 하루 1일, 반차 0.5일, 주말·공휴일 뺌) ──
+// 연차 일수를 안 넣으면 입사일로 계산: 1년 미만 한 달마다 1일(최대 11일), 1년 이상 15일 + 2년마다 1일(최대 25일) — 근로기준법 제60조 참고값
+function alTot(f){if(f.al)return{n:+f.al,auto:0};if(!f.jd)return null;var t=today(),j=new Date(f.jd+"T00:00:00"),now=new Date(t+"T00:00:00");
+ var mo=(now.getFullYear()-j.getFullYear())*12+(now.getMonth()-j.getMonth())-(now.getDate()<j.getDate()?1:0);if(!(mo>=0))return null;
+ if(mo<12)return{n:Math.min(11,mo),auto:1};var yr=Math.floor(mo/12);return{n:Math.min(25,15+Math.floor((yr-1)/2)),auto:1}}
+function wd(d,e,a,b){var n=0,c=d<a?a:d,z=e>b?b:e;while(c<=z){var w=new Date(c+"T00:00:00").getDay();if(w&&w<6&&!(window.HOL&&HOL[c]))n++;c=addDays(c,1)}return n}
+function alUse(f){var t=today(),y=t.slice(0,4),Y0=y+"-01-01",Y1=y+"-12-31",a=+f.alu||0,b=0;
+ lvAll(f.n).forEach(function(o){var l=o.loc,e=l.e||l.d,r=/반차/.test(l.k)?0.5:/휴가/.test(l.k)?1:0;if(!r||e<Y0||l.d>Y1)return;a+=r*wd(l.d,e,Y0,t);b+=r*wd(l.d,e,addDays(t,1),Y1)});return{a:a,b:b}}
+function fd(n){return n%1?n.toFixed(1):String(n)}
+function alLine(f){var T=alTot(f);if(!T)return'<div class="nt">🌴 연차: 「고치기」에서 입사일이나 올해 연차 일수를 넣으면 남은 날이 보입니다</div>';var U=alUse(f),L=T.n-U.a-U.b;
+ return'<div class="mn">🌴 연차 남은 날 <b'+(L<0?' style="color:#b5542a"':'')+'>'+fd(L)+'일</b> <small>('+fd(T.n)+'일 중 쓴 '+fd(U.a)+'일'+(U.b?' · 잡힌 '+fd(U.b)+'일':'')+(T.auto?' · 입사일로 계산한 참고값':'')+')</small></div>'}
+function alTab(L){var act=L.filter(function(o){return!o.staff.out});if(!act.length)return"";
+ return'<h3 style="margin:16px 0 6px;font-size:18px">🌴 올해 연차 ('+today().slice(0,4)+'년)</h3><table class="sfT"><tr><th>직원</th><th>올해 연차</th><th>쓴 날</th><th>잡힌 날</th><th>남은 날</th></tr>'+act.map(function(o){var f=o.staff,T=alTot(f);
+  if(!T)return'<tr><td>'+E(f.n)+'</td><td colspan="4"><button data-i="'+o.id+'" onclick="SF.edit(this.dataset.i)">입사일·연차 일수 넣기</button></td></tr>';var U=alUse(f),r=T.n-U.a-U.b;
+  return'<tr><td>'+E(f.n)+'</td><td class="r">'+fd(T.n)+'일'+(T.auto?' <small>(계산)</small>':'')+'</td><td class="r">'+fd(U.a)+'일</td><td class="r">'+fd(U.b)+'일</td><td class="r"><b'+(r<0?' style="color:#b5542a"':'')+'>'+fd(r)+'일</b></td></tr>'}).join("")+'</table><p class="sm">휴가는 평일 하루 1일, 반차는 0.5일로 셉니다(주말·공휴일 뺌). 입사일로 계산한 값은 근로기준법 제60조를 따른 참고값이니 회사 기준과 다르면 「올해 연차 일수」를 직접 넣어 주세요.</p>'}
 
 // 첫 화면: 내 담당 현장 바로가기
 SF.mine=function(){if(!BD.ready||!BD.me)return"";var o=staff().filter(function(x){return x.staff.n===BD.me&&!x.staff.out})[0];if(!o||!(o.staff.ss||[]).length)return"";
