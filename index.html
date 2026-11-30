@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><script>(function(){var V="1796082058832";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><script>(function(){var V="1796082130009";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PM업무관리</title>
 <link rel="icon" href="앱/icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -1922,7 +1922,7 @@ function aero3d(s,o,lo,B,P,F,mpp,fs){var m1=1/mpp,out="",ZS=[s.zone].concat(s.zo
  // 5) 구역 경계
  ZS.forEach(function(V){out+='<polygon points="'+pl(V)+'" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="'+Math.max(6,Math.round(fs/4))+'" stroke-linejoin="round"/><polygon points="'+pl(V)+'" fill="none" stroke="#d8402a" stroke-width="'+Math.max(3,Math.round(fs/8))+'" stroke-linejoin="round" stroke-dasharray="'+(fs*0.9)+' '+(fs*0.35)+'"/>'});
  // 6) 범례 (각진 상자)
- var lx=fs*0.8,ly=fs*0.8,lwid=fs*14.8,lht=fs*6.9,fz=Math.round(fs*0.74);out+='<g font-size="'+fz+'" fill="#26333c"><rect x="'+lx+'" y="'+ly+'" width="'+lwid+'" height="'+lht+'" fill="#fbfaf6" fill-opacity=".93" stroke="#8c969c" stroke-width="1"/>'+
+ var lx=fs*0.8,ly=fs*0.8,lwid=fs*14.8,lht=fs*6.9,fz=Math.round(fs*0.74);out+='<g class="lg" font-size="'+fz+'" fill="#26333c"><rect x="'+lx+'" y="'+ly+'" width="'+lwid+'" height="'+lht+'" fill="#fbfaf6" fill-opacity=".93" stroke="#8c969c" stroke-width="1"/>'+
   '<text x="'+(lx+fs*0.6)+'" y="'+(ly+fs*1.25)+'" font-weight="700" font-size="'+Math.round(fs*0.8)+'">범례</text><line x1="'+(lx+fs*0.6)+'" y1="'+(ly+fs*1.6)+'" x2="'+(lx+lwid-fs*0.6)+'" y2="'+(ly+fs*1.6)+'" stroke="#8c969c" stroke-width=".8"/>'+
   '<rect x="'+(lx+fs*0.6)+'" y="'+(ly+fs*2.05)+'" width="'+fs+'" height="'+(fs*0.75)+'" fill="#f3f0ea" stroke="#55626b"/><text x="'+(lx+fs*2)+'" y="'+(ly+fs*2.7)+'">계획 동 (숫자 = 층수)</text>'+
   '<rect x="'+(lx+fs*0.6)+'" y="'+(ly+fs*3.15)+'" width="'+fs+'" height="'+(fs*0.75)+'" fill="#bfd29c" stroke="#7f9e67"/><text x="'+(lx+fs*2)+'" y="'+(ly+fs*3.8)+'">공공기여 공원·녹지</text>'+
@@ -1947,7 +1947,7 @@ function phFig(sh,s,o,mode,cap,note){if(!sh||!sh.img)return"";var W=sh.W,H=sh.H,
    ci+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+r+'" fill="'+(ok?"#1f4e6b":"#b0471f")+'" stroke="#fff" stroke-width="3"/><text x="'+q[0].toFixed(1)+'" y="'+(q[1]+r*0.4).toFixed(1)+'" font-size="'+Math.round(r*1.1)+'" font-weight="800" text-anchor="middle" fill="#fff">'+x.p.n+'</text>'});
   g+=lb+ci}
  var L=[20,50,100,200,500,1000,2000].filter(function(v){return v/mpp<=W*0.22}).pop()||50,bx=Math.round(W*0.03),by=Math.round(H-W*0.03);
- g+='<rect x="'+(bx-8)+'" y="'+(by-fs*1.8)+'" width="'+(L/mpp+fs*4.5).toFixed(0)+'" height="'+(fs*2.4)+'" fill="rgba(255,255,255,.85)"/><rect x="'+bx+'" y="'+(by-fs*0.6)+'" width="'+(L/mpp).toFixed(1)+'" height="'+(fs*0.45)+'" fill="#222"/><text x="'+(bx+L/mpp+8).toFixed(1)+'" y="'+by+'" font-size="'+fs+'" fill="#222">'+(L>=1000?L/1000+'km':L+'m')+'</text>';
+ g+='<g class="sb"><rect x="'+(bx-8)+'" y="'+(by-fs*1.8)+'" width="'+(L/mpp+fs*4.5).toFixed(0)+'" height="'+(fs*2.4)+'" fill="rgba(255,255,255,.85)"/><rect x="'+bx+'" y="'+(by-fs*0.6)+'" width="'+(L/mpp).toFixed(1)+'" height="'+(fs*0.45)+'" fill="#222"/><text x="'+(bx+L/mpp+8).toFixed(1)+'" y="'+by+'" font-size="'+fs+'" fill="#222">'+(L>=1000?L/1000+'km':L+'m')+'</text></g>';
  g+='<g transform="translate('+(W-fs*2.6)+','+(fs*2.8)+')"><circle r="'+(fs*1.9)+'" fill="rgba(255,255,255,.85)"/><polygon points="0,'+(-fs*1.4)+' '+(fs*0.6)+','+(fs*0.5)+' 0,'+(fs*0.15)+' '+(-fs*0.6)+','+(fs*0.5)+'" fill="#1d3d52"/><text y="'+(fs*1.45)+'" font-size="'+Math.round(fs*0.8)+'" text-anchor="middle" fill="#1d3d52" font-weight="700">북</text></g>';
  return'<div class="fig"><b>'+cap+'</b>'+(note?' <span class="n">— '+note+'</span>':'')+'<div class="ph"><img src="'+sh.img+'" alt=""><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+g+'</svg></div></div>'}
 BZ.shot=async function(){var s=S(),b=box(),k=key();if(!s.zone||s.zone.length<3)return toast("먼저 ① 구역을 지도에 그려 주세요");toast("위성 사진을 만드는 중입니다… (10초 정도)");
@@ -2073,9 +2073,9 @@ var COVCSS='@page:first{margin:0;@bottom-center{content:none}}'+
  '.cvT{display:grid;grid-template-columns:1.12fr 1fr;gap:16mm;padding:22mm 20mm 14mm}'+
  '.cvL{display:block;width:16mm;height:1.2mm;background:#e0763f;margin-bottom:7mm}'+
  '.cvE{font-size:11pt;letter-spacing:.42em;color:#c9ced3;font-weight:500}'+
- '.cvA{font-size:13.5pt;color:#ec8a55;font-weight:700;margin:4mm 0 5mm}'+
+ '.cvA{font-size:13pt;color:#ec8a55;font-weight:700;margin:4mm 0 6mm;word-break:keep-all;line-height:1.5}'+
  '.cv h1{font-size:38pt;line-height:1.24;text-align:left;margin:0;color:#fff;font-weight:800;letter-spacing:-.5px;word-break:keep-all}'+
- '.cvS{font-size:12.5pt;color:#c3c8cd;margin-top:6mm;line-height:1.55}'+
+ '.cvS{font-size:12.5pt;color:#c3c8cd;margin-top:7mm;line-height:1.6;word-break:keep-all}.cvS em{display:block;font-style:normal;color:#8f979e;font-size:11pt;margin-top:2mm}'+
  '.cvD{font-size:10.5pt;color:#8f979e;line-height:1.7;margin:12mm 0 0;word-break:keep-all}'+
  '.cvK{align-self:end;border-top:1px solid rgba(255,255,255,.24)}'+
  '.cvK div{display:flex;justify-content:space-between;align-items:baseline;gap:6mm;padding:4.6mm 0;border-bottom:1px solid rgba(255,255,255,.24)}'+
@@ -2083,7 +2083,7 @@ var COVCSS='@page:first{margin:0;@bottom-center{content:none}}'+
  '.cvK span{font-size:11pt;color:#aeb5bb;text-align:right;line-height:1.4}'+
  '.cvP{flex:1;position:relative;min-height:0;background:#2a3035}'+
  '.cvP .fig{border:0;padding:0;margin:0;height:100%}.cvP .fig>b,.cvP .fig>.n{display:none}.cvP .ph{height:100%;margin:0;width:100%}'+
- '.cvP .ph img{height:100%;object-fit:cover}'+
+ '.cvP .ph img{height:100%;object-fit:cover;filter:saturate(.82) brightness(.95)}.cvP .lg,.cvP .sb{display:none}'+
  '.cvP:before{content:"";position:absolute;left:0;right:0;top:0;height:28mm;background:linear-gradient(#1c2024,rgba(28,32,36,0));z-index:2}'+
  '.cvP .pl{height:100%;display:flex;align-items:center;justify-content:center;background:#eef0ec;padding:10mm;box-sizing:border-box}'+
  '.cvF{display:flex;justify-content:space-between;gap:10mm;padding:5mm 20mm 6mm;font-size:10.5pt;color:#9aa2a8}.cvF b{color:#e6e9eb;font-weight:600}';
@@ -2097,7 +2097,7 @@ function coverHtml(s,o,ttl,SH,u){var ad=avgDue(s,o),ng=String(ad).charAt(0)==="-
  else row(eok(o.profit),"억 원","사업 이익");
  var pic=SH&&SH.site?phFig(SH.site,s,o,"3d","","").replace('preserveAspectRatio="none"','preserveAspectRatio="xMidYMid slice"'):(s.zone&&s.zone.length>2?'<div class="pl">'+planSvg(s,o,1000,760)+'</div>':'');
  return'<div class="cv"><div class="cvT"><div><i class="cvL"></i><div class="cvE">가설계 · 사업성 사전 검토</div>'+(s.addr?'<div class="cvA">'+E(s.addr)+'</div>':'<div class="cvA"></div>')+
-  '<h1>'+E(ttl)+'</h1><div class="cvS">'+E(s.nm)+(s.memo?' — '+E(s.memo):'')+'<br>'+today()+'</div>'+
+  '<h1>'+E(ttl)+'</h1><div class="cvS">'+E(s.nm)+(s.memo?' — '+E(s.memo):'')+'<em>'+today().replace(/-/g,". ")+'.</em></div>'+
   '<p class="cvD">이 자료는 정비계획 입안 전 사전 검토용 가설계입니다. 측량·정비계획·건축(경관)심의·감정평가·시공자 견적에 따라 달라지며, 수치는 모두 추정입니다.</p></div>'+
   '<div class="cvK">'+R.join("")+'</div></div>'+
   '<div class="cvP">'+pic+'</div>'+
