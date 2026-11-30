@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><script>(function(){var V="1796055740759";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><script>(function(){var V="1796056289322";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PM업무관리</title>
 <link rel="icon" href="앱/icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -1815,15 +1815,59 @@ function tblTxt(t,T){var L=txtRows(t);if(L.length<2)return"";return T(L.map(func
 function poiL(b){var L=txtRows(b.poi);if(L.length<2)return[];var h=L[0],ia=h.indexOf("위도"),io=h.indexOf("경도");if(ia<0||io<0)return[];return L.slice(1).map(function(r,j){return{n:j+1,nm:r[0],lat:+r[ia],lng:+r[io]}}).filter(function(p){return isFinite(p.lat)&&isFinite(p.lng)&&p.lat})}
 function poiT(b,T){var L=txtRows(b.poi);if(L.length<2)return"";var h=L[0],keep=h.map(function(x,i){return/^(위도|경도)$/.test(x)?-1:i}).filter(function(i){return i>=0});return T([["번호"].concat(keep.map(function(i){return E(h[i])}))].concat(L.slice(1).map(function(r,j){return[String(j+1)].concat(keep.map(function(i){return E(r[i]||"")}))})))}
 function fitG(F){var g={};F.forEach(function(f){var k=f.have;if(!g[k]||f.ex<g[k].ex)g[k]=f});return F.filter(function(f){return g[f.have]===f})}
+// ── 조감 배치도 (2026-12-01 고도화) ──
+function aero3d(s,o,lo,B,P,F,mpp,fs){var m1=1/mpp,out="",ZS=[s.zone].concat(s.zone2&&s.zone2.length>2?[s.zone2]:[]).map(function(zz){return zz.map(P)}),SP=(lo.strips||(lo.strip?[lo.strip]:[])).map(function(x){return x.map(P)});
+ var pip=function(p,V){var c=false;for(var i=0,j=V.length-1;i<V.length;j=i++){if(((V[i][1]>p[1])!==(V[j][1]>p[1]))&&(p[0]<(V[j][0]-V[i][0])*(p[1]-V[i][1])/(V[j][1]-V[i][1])+V[i][0]))c=!c}return c},
+  ctr=function(V){return[V.reduce(function(a,p){return a+p[0]},0)/V.length,V.reduce(function(a,p){return a+p[1]},0)/V.length]},
+  sc=function(V,k){var c=ctr(V);return V.map(function(p){return[c[0]+(p[0]-c[0])*k,c[1]+(p[1]-c[1])*k]})},
+  hull=function(A){A=A.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});var cr=function(o,a,b){return(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])},L=[],U=[];A.forEach(function(p){while(L.length>1&&cr(L[L.length-2],L[L.length-1],p)<=0)L.pop();L.push(p)});A.slice().reverse().forEach(function(p){while(U.length>1&&cr(U[U.length-2],U[U.length-1],p)<=0)U.pop();U.push(p)});return L.slice(0,-1).concat(U.slice(0,-1))},
+  pl=function(V){return V.map(F).join(" ")},flh=+s.flh||2.9,K=0.55;
+ out+='<defs><radialGradient id="bzTr" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#9bc76d"/><stop offset=".6" stop-color="#5e9840"/><stop offset="1" stop-color="#3d6e2c"/></radialGradient><linearGradient id="bzGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>';
+ // 단지 바닥 · 순환 산책로 · 공원
+ ZS.forEach(function(V){out+='<polygon points="'+pl(V)+'" fill="#e6e8dc" fill-opacity=".94"/><polygon points="'+pl(sc(V,0.965))+'" fill="none" stroke="#9fbf86" stroke-width="'+(5*m1).toFixed(1)+'" stroke-linejoin="round"/><polygon points="'+pl(sc(V,0.9))+'" fill="none" stroke="#d3d1c4" stroke-width="'+(7*m1).toFixed(1)+'" stroke-linejoin="round"/><polygon points="'+pl(sc(V,0.9))+'" fill="none" stroke="#f4f2ea" stroke-width="'+(1.2*m1).toFixed(1)+'" stroke-dasharray="'+(4*m1).toFixed(1)+' '+(3*m1).toFixed(1)+'"/>'});
+ SP.forEach(function(V){out+='<polygon points="'+pl(V)+'" fill="#b7d694" stroke="#79a856" stroke-width="2"/>'});
+ // 건물 높이·그림자
+ B.forEach(function(b){b.h=(b.f*flh+3)*m1*K});
+ var sh="";B.forEach(function(b){var d=[b.h*0.62,-b.h*0.34];sh+='<polygon points="'+pl(hull(b.Q.concat(b.Q.map(function(p){return[p[0]+d[0],p[1]+d[1]]}))))+'"/>'});
+ out+='<g fill="#1b2a36" fill-opacity=".26">'+sh+'</g>';
+ // 수목 (구역 안 · 건물·산책로 피해서)
+ var all=ZS.reduce(function(a,V){return a.concat(V)},[]),xs=all.map(function(p){return p[0]}),ys=all.map(function(p){return p[1]}),stp=10*m1,BQ=B.map(function(b){return sc(b.Q,1.55)}),ts="",tt="",n=0;
+ for(var y=Math.min.apply(0,ys),ii=0;y<=Math.max.apply(0,ys);y+=stp,ii++)for(var x=Math.min.apply(0,xs),jj=0;x<=Math.max.apply(0,xs);x+=stp,jj++){var hs=((ii*73856093)^(jj*19349663))>>>0,p=[x+((hs%100)/100-0.5)*stp*0.8,y+(((hs>>8)%100)/100-0.5)*stp*0.8];
+  if(!ZS.some(function(V){return pip(p,sc(V,0.955))}))continue;if(BQ.some(function(V){return pip(p,V)}))continue;
+  if(ZS.some(function(V){return pip(p,sc(V,0.925))&&!pip(p,sc(V,0.875))}))continue;
+  var inPark=SP.some(function(V){return pip(p,V)});if(!inPark&&(hs>>16)%3===0)continue;
+  var r=(2.6+((hs>>4)%10)/10*1.6)*m1;n++;ts+='<circle cx="'+(p[0]+r*0.7).toFixed(1)+'" cy="'+(p[1]-r*0.35).toFixed(1)+'" r="'+r.toFixed(1)+'"/>';tt+='<circle cx="'+p[0].toFixed(1)+'" cy="'+(p[1]-r*0.6).toFixed(1)+'" r="'+r.toFixed(1)+'"/>'}
+ out+='<g fill="#1b2a36" fill-opacity=".25">'+ts+'</g><g fill="url(#bzTr)" stroke="#2f5a22" stroke-width=".6">'+tt+'</g>';
+ // 건물 (뒤쪽부터)
+ B.slice().sort(function(a,b){return a.cy-b.cy}).forEach(function(b){var h=b.h,Q=b.Q,T=Q.map(function(p){return[p[0],p[1]-h]}),c=ctr(Q),r=b.f/(o.fl||1),
+   wall=r>0.92?["#f2f5f7","#c9d6df","#9fb3c2"]:r>0.8?["#f5f7f8","#d2dde4","#a9bccb"]:["#f8f9fa","#d9e2e8","#b3c4d1"],st=h/b.f<3?2:1,fh=h/b.f;
+   for(var j=0;j<4;j++){var a=Q[j],e=Q[(j+1)%4];if(a[1]+e[1]<Q[(j+2)%4][1]+Q[(j+3)%4][1])continue;
+    var mx=(a[0]+e[0])/2,lit=mx>c[0],fc=lit?wall[1]:wall[2],ln="",vl="",len=Math.hypot(e[0]-a[0],e[1]-a[1]),nv=Math.max(1,Math.round(len/(3.4*m1)));
+    out+='<polygon points="'+F(a)+' '+F(e)+' '+F(T[(j+1)%4])+' '+F(T[j])+'" fill="'+fc+'" stroke="#3f5868" stroke-width=".9"/>';
+    out+='<polygon points="'+F(a)+' '+F(e)+' '+F([e[0],e[1]-fh])+' '+F([a[0],a[1]-fh])+'" fill="#34495a" fill-opacity=".55"/>';
+    for(var k=1+st;k<b.f;k+=st)ln+='M'+F([a[0],a[1]-fh*k])+'L'+F([e[0],e[1]-fh*k]);
+    for(var q=1;q<nv;q++){var t=q/nv,bx=a[0]+(e[0]-a[0])*t,by=a[1]+(e[1]-a[1])*t;vl+='M'+F([bx,by-fh])+'L'+F([bx,by-h])}
+    out+='<path d="'+ln+'" stroke="#5d7586" stroke-opacity=".45" stroke-width=".7" fill="none"/><path d="'+vl+'" stroke="#ffffff" stroke-opacity="'+(lit?".55":".25")+'" stroke-width=".7" fill="none"/>';
+    out+='<polygon points="'+F(T[j])+' '+F(T[(j+1)%4])+' '+F([e[0],e[1]-h*0.55])+' '+F([a[0],a[1]-h*0.55])+'" fill="url(#bzGl)"/>'}
+   var tc=ctr(T),cr=sc(T,0.32).map(function(p){return[p[0],p[1]-4*m1*K]});
+   out+='<polygon points="'+pl(T)+'" fill="'+wall[0]+'" stroke="#3f5868" stroke-width="1.1"/><polygon points="'+pl(sc(T,0.86))+'" fill="#e3e7e9" stroke="#b9c4cb" stroke-width=".6"/><polygon points="'+pl(cr)+'" fill="#c3ced6" stroke="#6d8292" stroke-width=".7"/>';
+   out+='<text x="'+tc[0].toFixed(1)+'" y="'+(tc[1]+fs*1.0).toFixed(1)+'" font-size="'+Math.round(fs*0.7)+'" font-weight="600" text-anchor="middle" fill="#2b3f4c" stroke="#ffffff" stroke-width="'+Math.max(2,Math.round(fs/9))+'" paint-order="stroke">'+b.f+'층</text>'});
+ // 구역 경계 다시 위에
+ ZS.forEach(function(V){out+='<polygon points="'+pl(V)+'" fill="none" stroke="#ff4d2e" stroke-width="'+Math.max(4,Math.round(fs/6))+'" stroke-linejoin="round"/>'});
+ // 범례
+ var lx=fs*0.8,ly=fs*0.8,lwid=fs*15.5,lht=fs*5.6;out+='<g font-size="'+Math.round(fs*0.78)+'" fill="#1d3d52" font-weight="700"><rect x="'+lx+'" y="'+ly+'" width="'+lwid+'" height="'+lht+'" rx="'+(fs*0.3)+'" fill="#fff" fill-opacity=".9" stroke="#9aa9b4"/>'+
+  '<rect x="'+(lx+fs*0.6)+'" y="'+(ly+fs*0.6)+'" width="'+fs+'" height="'+(fs*0.8)+'" fill="#d2dde4" stroke="#3f5868"/><text x="'+(lx+fs*2)+'" y="'+(ly+fs*1.3)+'">계획 동 (표시 = 층수)</text>'+
+  '<rect x="'+(lx+fs*0.6)+'" y="'+(ly+fs*1.9)+'" width="'+fs+'" height="'+(fs*0.8)+'" fill="#b7d694" stroke="#79a856"/><text x="'+(lx+fs*2)+'" y="'+(ly+fs*2.6)+'">공공기여 공원·녹지</text>'+
+  '<circle cx="'+(lx+fs*1.1)+'" cy="'+(ly+fs*3.6)+'" r="'+(fs*0.42)+'" fill="url(#bzTr)"/><text x="'+(lx+fs*2)+'" y="'+(ly+fs*3.9)+'">조경 수목 · 단지 순환 산책로</text>'+
+  '<text x="'+(lx+fs*0.6)+'" y="'+(ly+fs*5.1)+'" font-weight="400" font-size="'+Math.round(fs*0.66)+'">높이는 실제의 55%로 표현 · 그림자는 오후 해 기준 · 구상용</text></g>';
+ return out}
 function phFig(sh,s,o,mode,cap,note){if(!sh||!sh.img)return"";var W=sh.W,H=sh.H,z=sh.z,P=function(q){var p=mp(q[0],q[1],z);return[p[0]-sh.x0,p[1]-sh.y0]},F=function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)},pts=function(L){return L.map(function(q){return F(P(q))}).join(" ")},g="",fs=Math.round(W/46);
  var lat0=s.zone&&s.zone.length?s.zone[0][0]:35.25,mpp=156543.03*Math.cos(lat0*Math.PI/180)/Math.pow(2,z);
  if(s.zone&&s.zone.length>2){[s.zone].concat(s.zone2&&s.zone2.length>2?[s.zone2]:[]).forEach(function(zz){g+='<polygon points="'+pts(zz)+'" fill="'+(mode==="cur"?"rgba(255,90,54,.10)":"none")+'" stroke="#ff4d2e" stroke-width="'+Math.max(4,Math.round(W/240))+'"'+(mode==="3d"?'':' stroke-dasharray="'+Math.round(W/70)+' '+Math.round(W/140)+'"')+' stroke-linejoin="round"/>'});
   if(mode!=="3d"){var cz=P(cen(s.zone.concat(s.zone2&&s.zone2.length>2?s.zone2:[])));g+='<text x="'+cz[0].toFixed(1)+'" y="'+cz[1].toFixed(1)+'" font-size="'+Math.round(fs*1.3)+'" font-weight="800" text-anchor="middle" fill="#fff" stroke="#c0301a" stroke-width="'+Math.round(fs/4)+'" paint-order="stroke"'+(mode==="wide"?' dy="-'+(fs*2.6)+'"':'')+'>'+(mode==="area"||mode==="wide"?"사업 구역":E(s.title||"사업 구역"))+'</text>'}}
- if(mode==="3d"||mode==="lay"){var lo=layout(s,o);if(lo){(lo.strips||(lo.strip?[lo.strip]:[])).forEach(function(x){g+='<polygon points="'+pts(x)+'" fill="rgba(76,175,110,.55)" stroke="#2f7d4a" stroke-width="2"/>'});
+ if(mode==="3d"||mode==="lay"){var lo=layout(s,o);if(lo){if(mode!=="3d")(lo.strips||(lo.strip?[lo.strip]:[])).forEach(function(x){g+='<polygon points="'+pts(x)+'" fill="rgba(76,175,110,.55)" stroke="#2f7d4a" stroke-width="2"/>'});
   var B=lo.rects.map(function(R,i){var f=lo.fls?lo.fls[i]:o.fl,Q=R.map(P);return{Q:Q,f:f,i:i,cy:Q.reduce(function(a,p){return a+p[1]},0)/Q.length,cx:Q.reduce(function(a,p){return a+p[0]},0)/Q.length}});
-  if(mode==="3d"){B.sort(function(a,b){return a.cy-b.cy});B.forEach(function(b){var h=(b.f*(+s.flh||2.9)+3)/mpp*0.55,T=b.Q.map(function(p){return[p[0],p[1]-h]}),r=b.f/(o.fl||1),col=r>0.92?["#e3ecf3","#9db6c9","#7893a8"]:r>0.8?["#ebf1f5","#aec3d2","#8ea8bb"]:["#f3f6f8","#bfd0db","#9fb5c4"];
-    for(var j=0;j<4;j++){var a=b.Q[j],c2=b.Q[(j+1)%4];if(a[1]+c2[1]<b.Q[(j+2)%4][1]+b.Q[(j+3)%4][1])continue;g+='<polygon points="'+F(a)+' '+F(c2)+' '+F(T[(j+1)%4])+' '+F(T[j])+'" fill="'+(j%2?col[1]:col[2])+'" stroke="#465f70" stroke-width="1"/>'}
-    var tc=[T.reduce(function(a,p){return a+p[0]},0)/4,T.reduce(function(a,p){return a+p[1]},0)/4];g+='<polygon points="'+T.map(F).join(" ")+'" fill="'+col[0]+'" stroke="#465f70" stroke-width="1.2"/><text x="'+tc[0].toFixed(1)+'" y="'+(tc[1]+fs*0.35).toFixed(1)+'" font-size="'+fs+'" font-weight="800" text-anchor="middle" fill="#1d3d52">'+b.f+'</text>'})}
+  if(mode==="3d"){g+=aero3d(s,o,lo,B,P,F,mpp,fs)}
   else B.forEach(function(b){g+='<polygon points="'+b.Q.map(F).join(" ")+'" fill="#1f4e6b" fill-opacity=".8" stroke="#fff" stroke-width="1.5"/><text x="'+b.cx.toFixed(1)+'" y="'+(b.cy+fs*0.35).toFixed(1)+'" font-size="'+Math.round(fs*0.9)+'" font-weight="700" text-anchor="middle" fill="#fff">'+(b.i+1)+'</text>'})}}
  if(mode==="wide"){var cz2=P(cen(s.zone.concat(s.zone2&&s.zone2.length>2?s.zone2:[])));g+='<circle cx="'+cz2[0].toFixed(1)+'" cy="'+cz2[1].toFixed(1)+'" r="'+(fs*2.2)+'" fill="none" stroke="#ff4d2e" stroke-width="'+Math.round(fs/3)+'"/>'}
  if(mode==="area"||mode==="wide"){var PL=poiL(box()).map(function(p){return{p:p,q:P([p.lat,p.lng])}}).filter(function(x){return x.q[0]>=0&&x.q[1]>=0&&x.q[0]<=W&&x.q[1]<=H&&(mode!=="wide"||Math.hypot(x.q[0]-P(cen(s.zone))[0],x.q[1]-P(cen(s.zone))[1])>fs*5)}),r=Math.round(fs*0.85),lf=Math.round(fs*0.95),BX=[],cz0=P(cen(s.zone.concat(s.zone2&&s.zone2.length>2?s.zone2:[])));
