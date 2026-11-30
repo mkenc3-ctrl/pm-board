@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><script>(function(){var V="1796056654681";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><script>(function(){var V="1796056763534";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PM업무관리</title>
 <link rel="icon" href="앱/icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -1719,6 +1719,8 @@ function planSvg(s,o,W,H){if(!s.zone||s.zone.length<3)return"";W=W||640;H=H||440
  var HA=(function(A){A=A.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});var cr=function(o,a,b){return(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])},L1=[],U1=[];A.forEach(function(p){while(L1.length>1&&cr(L1[L1.length-2],L1[L1.length-1],p)<=0)L1.pop();L1.push(p)});A.slice().reverse().forEach(function(p){while(U1.length>1&&cr(U1[U1.length-2],U1[U1.length-1],p)<=0)U1.pop();U1.push(p)});return L1.slice(0,-1).concat(U1.slice(0,-1))})(Z.concat(Z2||[])),an=0,bw=1e18;
  HA.forEach(function(p,i){var q=HA[(i+1)%HA.length],t=-Math.atan2(q[1]-p[1],q[0]-p[0]),cs=Math.cos(t),sn=Math.sin(t),X1=HA.map(function(v){return v[0]*cs-v[1]*sn}),Y1=HA.map(function(v){return v[0]*sn+v[1]*cs}),w=Math.max.apply(0,X1)-Math.min.apply(0,X1),hh=Math.max.apply(0,Y1)-Math.min.apply(0,Y1);if(hh>w){t+=Math.PI/2;var z=w;w=hh;hh=z}
   var f=Math.min(W/w,H/hh);if(1/f<bw){bw=1/f;an=t}});
+ if(R.length&&R[0].length>=4){var e0=R[0][0],e1=R[0][1],e2=R[0][2],l1=Math.hypot(e1[0]-e0[0],e1[1]-e0[1]),l2=Math.hypot(e2[0]-e1[0],e2[1]-e1[1]),ta=l1>=l2?-Math.atan2(e1[1]-e0[1],e1[0]-e0[0]):-Math.atan2(e2[1]-e1[1],e2[0]-e1[0]);
+  var dd=function(a){a=a%(Math.PI/2);if(a<0)a+=Math.PI/2;return a},da=Math.abs(dd(ta)-dd(an));if(Math.min(da,Math.PI/2-da)<0.35){var k=Math.round((an-ta)/(Math.PI/2));an=ta+k*Math.PI/2}}
  while(an>Math.PI/2)an-=Math.PI;while(an<-Math.PI/2)an+=Math.PI;
  var rc=Math.cos(an),rs=Math.sin(an),RT=function(P){return P.map(function(p){return[p[0]*rc-p[1]*rs,p[0]*rs+p[1]*rc]})};Z=RT(Z);Z2=Z2?RT(Z2):null;R=R.map(RT);
  var ZA=Z.concat(Z2||[]),xs=ZA.map(function(p){return p[0]}),ys=ZA.map(function(p){return p[1]}),x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),pd=40,sc=Math.min((W-2*pd)/((x1-x0)||1),(H-2*pd-16)/((y1-y0)||1));
@@ -1736,16 +1738,18 @@ function planSvg(s,o,W,H){if(!s.zone||s.zone.length<3)return"";W=W||640;H=H||440
  // 단지 바닥 · 경계 녹지 · 순환로
  ZP.forEach(function(V){g+='<polygon points="'+pl(V)+'" fill="#d6e5c3" stroke="#a5462a" stroke-width="1.6" stroke-dasharray="8 4"/><polygon points="'+pl(scl(V,0.955))+'" fill="#f4f3ec"/><polygon points="'+pl(scl(V,0.9))+'" fill="none" stroke="#dedbd1" stroke-width="'+(6*m).toFixed(1)+'" stroke-linejoin="round"/><polygon points="'+pl(scl(V,0.9))+'" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="5 4"/>'});
  // 공공기여 공원
- SP.forEach(function(V,i){var q=ctr(V);g+='<polygon points="'+pl(V)+'" fill="url(#bzHt)" stroke="#6f9c55" stroke-width="1.2"/>'+(i===0?'<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" font-size="12" text-anchor="middle" fill="#3d6b2c" font-weight="700" stroke="#f4f3ec" stroke-width="3" paint-order="stroke">공공기여 공원·녹지</text>':'')});
+ SP.forEach(function(V,i){var q=ctr(V);g+='<polygon points="'+pl(V)+'" fill="url(#bzHt)" stroke="#6f9c55" stroke-width="1.2"/>'});
  // 그림자
- var sh="";RP.forEach(function(P,i){var f=lo&&lo.fls?lo.fls[i]:o.fl,d=Math.min(f*0.9,28)*m;var vx=0.7*rc-0.45*rs,vy=0.7*rs+0.45*rc;sh+='<polygon points="'+pl(hull(P.concat(P.map(function(p){return[p[0]+d*vx,p[1]-d*vy]}))))+'"/>'});g+='<g fill="#5b6770" fill-opacity=".22">'+sh+'</g>';
+ var sh="";RP.forEach(function(P,i){var f=lo&&lo.fls?lo.fls[i]:o.fl,d=Math.min(f*0.75,22)*m;var vx=0.7*rc-0.45*rs,vy=0.7*rs+0.45*rc;sh+='<polygon points="'+pl(hull(P.concat(P.map(function(p){return[p[0]+d*vx,p[1]-d*vy]}))))+'"/>'});g+='<g fill="#6b747a" fill-opacity=".16">'+sh+'</g>';
  // 수목
  var xs2=[],ys2=[];ZP.forEach(function(V){V.forEach(function(p){xs2.push(p[0]);ys2.push(p[1])})});var stp=Math.max(6,9*m),BQ=RP.map(function(P){return scl(P,1.5)}),tr="";
- for(var y=Math.min.apply(0,ys2),ii=0;y<=Math.max.apply(0,ys2);y+=stp,ii++)for(var x=Math.min.apply(0,xs2),jj=0;x<=Math.max.apply(0,xs2);x+=stp,jj++){var hs=((ii*73856093)^(jj*19349663))>>>0,p=[x+((hs%100)/100-0.5)*stp*0.8,y+(((hs>>8)%100)/100-0.5)*stp*0.8];
+ for(var y=Math.min.apply(0,ys2),ii=0;y<=Math.max.apply(0,ys2);y+=stp,ii++)for(var x=Math.min.apply(0,xs2),jj=0;x<=Math.max.apply(0,xs2);x+=stp,jj++){var hs=((ii*73856093)^(jj*19349663))>>>0,p=[x+((hs%100)/100-0.5)*stp*0.8,y+(((hs>>>8)%100)/100-0.5)*stp*0.8];
   if(!ZP.some(function(V){return pip(p,scl(V,0.975))}))continue;if(BQ.some(function(V){return pip(p,V)}))continue;if(ZP.some(function(V){return pip(p,scl(V,0.93))&&!pip(p,scl(V,0.87))}))continue;
-  var pk=SP.some(function(V){return pip(p,V)}),edge=ZP.some(function(V){return!pip(p,scl(V,0.95))});if(!pk&&!edge&&(hs>>16)%3!==0)continue;
-  var r=Math.max(2.2,(2.4+((hs>>4)%10)/10*1.4)*m);tr+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+r.toFixed(1)+'"/>'}
- g+='<g fill="#a9cc86" fill-opacity=".9" stroke="#5f8f45" stroke-width=".8">'+tr+'</g>';
+  var pk=SP.some(function(V){return pip(p,V)}),edge=ZP.some(function(V){return!pip(p,scl(V,0.95))});if(!pk&&!edge&&(hs>>>16)%3!==0)continue;
+  if(SP.length){var q0=ctr(SP[0]);if(Math.abs(p[0]-q0[0])<62&&Math.abs(p[1]-q0[1])<11)continue}if(pk&&(hs>>>18)%10<3)continue;
+  var r=Math.max(2.2,(2.4+((hs>>>4)%10)/10*1.4)*m),tc=["#a9cc86","#9cc27e","#b7d494"][(hs>>>22)%3];tr+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+tc+'"/>'}
+ g+='<g fill-opacity=".92" stroke="#5f8f45" stroke-width=".7">'+tr+'</g>';
+ if(SP.length){var q1=ctr(SP[0]);g+='<rect x="'+(q1[0]-58).toFixed(1)+'" y="'+(q1[1]-9).toFixed(1)+'" width="116" height="19" fill="#f4f3ec" fill-opacity=".92" stroke="#6f9c55" stroke-width=".8"/><text x="'+q1[0].toFixed(1)+'" y="'+(q1[1]+5).toFixed(1)+'" font-size="12" text-anchor="middle" fill="#3d6b2c" font-weight="700">공공기여 공원·녹지</text>'}
  // 건물
  RP.forEach(function(P,i){var f=lo&&lo.fls?lo.fls[i]:o.fl,k=f/(o.fl||1),q=ctr(P),fz=Math.max(8,Math.min(12,sc*8));
   g+='<polygon points="'+pl(P)+'" fill="'+(k>0.92?"#ffffff":k>0.8?"#fbfbf9":"#f6f6f2")+'" stroke="#2b3238" stroke-width="1.4"/><polygon points="'+pl(scl(P,0.82))+'" fill="none" stroke="#9aa3a9" stroke-width=".6"/>'+
@@ -1855,7 +1859,7 @@ function aero3d(s,o,lo,B,P,F,mpp,fs){var m1=1/mpp,out="",ZS=[s.zone].concat(s.zo
   sc=function(V,k){var c=ctr(V);return V.map(function(p){return[c[0]+(p[0]-c[0])*k,c[1]+(p[1]-c[1])*k]})},
   hull=function(A){A=A.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});var cr=function(o,a,b){return(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])},L=[],U=[];A.forEach(function(p){while(L.length>1&&cr(L[L.length-2],L[L.length-1],p)<=0)L.pop();L.push(p)});A.slice().reverse().forEach(function(p){while(U.length>1&&cr(U[U.length-2],U[U.length-1],p)<=0)U.pop();U.push(p)});return L.slice(0,-1).concat(U.slice(0,-1))},
   lerp=function(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]},
-  pl=function(V){return V.map(F).join(" ")},flh=+s.flh||2.9,K=0.8,R=function(n){n=((n*2654435761)>>>0)%10007;return n/10007};
+  pl=function(V){return V.map(F).join(" ")},flh=+s.flh||2.9,K=0.8,R=function(n){var x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
  out+='<defs>'+[["bzT1","#a8c98a","#6f9a55","#46703a"],["bzT2","#b9cf8f","#82a35c","#5a7b3e"],["bzT3","#95b98a","#5f8a58","#3c6239"]].map(function(t){return'<radialGradient id="'+t[0]+'" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="'+t[1]+'"/><stop offset=".55" stop-color="'+t[2]+'"/><stop offset="1" stop-color="'+t[3]+'"/></radialGradient>'}).join("")+
   '<linearGradient id="bzSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></linearGradient>'+
   '<filter id="bzSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="'+(1.2*m1).toFixed(2)+'"/></filter></defs>';
@@ -1877,12 +1881,12 @@ function aero3d(s,o,lo,B,P,F,mpp,fs){var m1=1/mpp,out="",ZS=[s.zone].concat(s.zo
  out+='<g fill="#22303a" fill-opacity=".3" filter="url(#bzSoft)">'+sh+'</g>';
  // 3) 수목
  var all=ZS.reduce(function(a,V){return a.concat(V)},[]),xs=all.map(function(p){return p[0]}),ys=all.map(function(p){return p[1]}),stp=8*m1,BQ=B.map(function(b){return sc(b.Q,1.75)}),TR=[];
- for(var y=Math.min.apply(0,ys),ii=0;y<=Math.max.apply(0,ys);y+=stp,ii++)for(var x=Math.min.apply(0,xs),jj=0;x<=Math.max.apply(0,xs);x+=stp,jj++){var hs=((ii*73856093)^(jj*19349663))>>>0,p=[x+((hs%100)/100-0.5)*stp*0.9,y+(((hs>>8)%100)/100-0.5)*stp*0.9];
+ for(var y=Math.min.apply(0,ys),ii=0;y<=Math.max.apply(0,ys);y+=stp,ii++)for(var x=Math.min.apply(0,xs),jj=0;x<=Math.max.apply(0,xs);x+=stp,jj++){var u=ii*7919+jj*104729,p=[x+(R(u)-0.5)*stp*0.9,y+(R(u+1)-0.5)*stp*0.9];
   if(!ZS.some(function(V){return pip(p,sc(V,0.96))}))continue;if(BQ.some(function(V){return pip(p,V)}))continue;
   if(ZS.some(function(V){return pip(p,sc(V,0.935))&&!pip(p,sc(V,0.875))}))continue;
   var inPark=SP.some(function(V){return pip(p,V)}),edge=ZS.some(function(V){return!pip(p,sc(V,0.935))});
-  if(inPark){if((hs>>12)%5<2)continue}else if(!edge&&(hs>>16)%2===0)continue;
-  TR.push([p,(2+((hs>>4)%10)/10*1.8)*m1*(inPark?1.15:1),(hs>>20)%3])}
+  if(inPark){if(R(u+2)<0.3)continue}else if(!edge&&R(u+3)<0.55)continue;
+  TR.push([p,(2+R(u+4)*1.8)*m1*(inPark?1.15:1),Math.floor(R(u+5)*3)])}
  TR.sort(function(a,b){return a[0][1]-b[0][1]});
  out+='<g fill="#1f2c22" fill-opacity=".28">'+TR.map(function(t){return'<ellipse cx="'+(t[0][0]+t[1]*0.9).toFixed(1)+'" cy="'+(t[0][1]-t[1]*0.25).toFixed(1)+'" rx="'+(t[1]*1.1).toFixed(1)+'" ry="'+(t[1]*0.75).toFixed(1)+'"/>'}).join("")+'</g>';
  out+='<g stroke="#3a5a2e" stroke-width=".5" stroke-opacity=".7">'+TR.map(function(t){return'<circle cx="'+t[0][0].toFixed(1)+'" cy="'+(t[0][1]-t[1]*0.7).toFixed(1)+'" r="'+t[1].toFixed(1)+'" fill="url(#bzT'+(t[2]+1)+')"/>'}).join("")+'</g>';
