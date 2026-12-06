@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><script>(function(){var V="1796225887283";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><script>(function(){var V="1796524947818";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PM업무관리</title>
 <link rel="icon" href="앱/icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -1590,14 +1590,14 @@ function mapInit(){var el=$("bzMap");if(!el)return;leaf().then(function(){if(!$(
  L.control.layers({"일반 지도":osm,"위성 사진 (경계 그리기 좋음)":sat},{"도로 이름 겹치기":lbl},{collapsed:el.offsetWidth<700,position:"topright"}).addTo(m);
  m.on("baselayerchange",function(e){BZ.base=e.layer===sat?"sat":"osm";if(BZ.base==="sat"&&!m.hasLayer(lbl))lbl.addTo(m)});
  if(z)m.fitBounds(L.latLngBounds(z.concat(s.zone2&&s.zone2.length>2?s.zone2:[])),{padding:[30,30]});else m.setView([36.35,127.9],7);
- BZ.lay=L.layerGroup().addTo(m);m.on("click",function(e){if(!BZ.draw)return;var s=S(),p=[+e.latlng.lat.toFixed(7),+e.latlng.lng.toFixed(7)];if(BZ.draw===2)s.zone2=(s.zone2||[]).concat([p]);else s.zone=(s.zone||[]).concat([p]);sv();refresh()});
+ BZ.lay=L.layerGroup().addTo(m);if(window.MAP3DL)BZ.m3=MAP3DL.attach(m,{key:"bz",cut:function(){var s=S();return[s.zone,s.zone2]},allow:function(){return!BZ.draw}});m.on("click",function(e){if(!BZ.draw)return;var s=S(),p=[+e.latlng.lat.toFixed(7),+e.latlng.lng.toFixed(7)];if(BZ.draw===2)s.zone2=(s.zone2||[]).concat([p]);else s.zone=(s.zone||[]).concat([p]);sv();refresh()});
  drawLay()}).catch(function(){var e=$("bzMap");if(e)e.innerHTML='<div class="bzNo">지도를 불러오지 못했습니다 (인터넷 연결 확인). 아래에 면적을 직접 넣어도 됩니다.</div>'})}
-function drawLay(){if(!BZ.map||!BZ.lay)return;var s=S(),o=calc(s);BZ.lay.clearLayers();var z=s.zone||[];
+function drawLay(){if(!BZ.map||!BZ.lay)return;var s=S(),o=calc(s);if(BZ.draw&&BZ.m3&&BZ.m3.on)BZ.m3.set(false);BZ.lay.clearLayers();var z=s.zone||[];
  if(z.length>=2)L.polygon(z,{color:"#a5462a",weight:3,fillColor:"#a5462a",fillOpacity:0.08,dashArray:z.length<3?"6 6":null}).addTo(BZ.lay);
  z.forEach(function(p,i){var mk=L.circleMarker(p,{radius:BZ.draw?7:4,color:"#a5462a",fillColor:"#fff",fillOpacity:1,weight:2}).addTo(BZ.lay);if(BZ.draw)mk.on("click",function(ev){L.DomEvent.stopPropagation(ev);var s=S();s.zone.splice(i,1);sv();refresh()})});
  var lo=layout(s,o);if(s.zone2&&s.zone2.length>=2)L.polygon(s.zone2,{color:"#a5462a",weight:3,fillColor:"#a5462a",fillOpacity:0.08,dashArray:s.zone2.length<3?"6 6":null}).addTo(BZ.lay);(s.zone2||[]).forEach(function(p,i){var mk=L.circleMarker(p,{radius:BZ.draw===2?7:4,color:"#7a3a8a",fillColor:"#fff",fillOpacity:1,weight:2}).addTo(BZ.lay);if(BZ.draw===2)mk.on("click",function(ev){L.DomEvent.stopPropagation(ev);var s=S();s.zone2.splice(i,1);sv();refresh()})});
  if(lo){(lo.strips||[]).slice(1).forEach(function(x){L.polygon(x,{color:"#2f7d4a",weight:1.5,fillColor:"#4caf6e",fillOpacity:0.45}).addTo(BZ.lay)});if(lo.strip)L.polygon(lo.strip,{color:"#2f7d4a",weight:1.5,fillColor:"#4caf6e",fillOpacity:0.45}).bindTooltip("공공기여 부지 (공원·도로 등)",{direction:"center",className:"bzTip"}).addTo(BZ.lay);
- lo.rects.forEach(function(R,i){var f=lo.fls?lo.fls[i]:o.fl,k=o.fl?f/o.fl:1;L.polygon(R,{color:"#1d3d52",weight:1.5,fillColor:k>0.92?"#1f4e6b":k>0.75?"#3d6f8e":"#7aa3bd",fillOpacity:0.75}).bindTooltip((i+1)+"동 · "+f+"층",{direction:"center",className:"bzTip",permanent:o.dong<=30}).addTo(BZ.lay)})}}
+ lo.rects.forEach(function(R,i){var f=lo.fls?lo.fls[i]:o.fl,k=o.fl?f/o.fl:1;L.polygon(R,{color:"#1d3d52",weight:1.5,fillColor:k>0.92?"#1f4e6b":k>0.75?"#3d6f8e":"#7aa3bd",fillOpacity:0.75,h3d:f*2.9+2,fill3d:"#e9eef2"}).bindTooltip((i+1)+"동 · "+f+"층",{direction:"center",className:"bzTip",permanent:o.dong<=30}).addTo(BZ.lay)})}}
 
 // ── 화면 ──
 function css(){if($("bzCss"))return;var st=document.createElement("style");st.id="bzCss";st.textContent=
@@ -2177,6 +2177,181 @@ function repHtml(){var s=S(),o=calc(s),f=bep(s),cf=cash(s,o),k=key(),lo=layout(s
   '</body></html>';
  return h};
 BZ.calc=calc;BZ.blank=blank;BZ.layout=layout;BZ.cash=cash;BZ.bep=bep;
+})();
+
+/* PM업무관리 — 지도 입체(3D) 보기 (window.MAP3DL)
+   Leaflet 지도에 「평면 2D / 입체 3D」 단추를 붙임. 입체를 누르면 같은 자리를 MapLibre로 기울여 보여 줌.
+   - 바탕: 2D와 같은 바탕(일반 지도 = OpenStreetMap, 위성 = Esri) + 주변 건물 입체(OpenFreeMap, 오픈스트리트맵 건물 자료 — 빠진 건물이 있을 수 있음)
+   - 2D 지도에 그려진 선·면·점·표시를 그대로 옮김. 면의 options.h3d(미터)가 있으면 그 높이로 세움(가설계 동)
+   - opts.cut() → [[위도,경도]…] 목록: 그 안의 지금 건물은 숨김(새 계획과 겹치지 않게)
+   - 입체가 기본(2026-12-06 사장님). 「평면 2D」를 고르면 지도 종류(opts.key)마다 이 기기에 기억
+   MapLibre는 처음 「입체」를 누를 때만 불러옴 */
+(function () {
+  var MV = '4.7.1', MLP = null, CDN = 'https://cdn.jsdelivr.net/npm/maplibre-gl@' + MV + '/dist/';
+  function ml() {
+    if (window.maplibregl) return Promise.resolve();
+    if (MLP) return MLP;
+    MLP = new Promise(function (ok, no) {
+      var k = document.createElement('link'); k.rel = 'stylesheet'; k.href = CDN + 'maplibre-gl.css'; document.head.appendChild(k);
+      var s = document.createElement('script'); s.src = CDN + 'maplibre-gl.js'; s.onload = ok; s.onerror = function () { MLP = null; no(new Error('load')); }; document.head.appendChild(s);
+    });
+    return MLP;
+  }
+  var LAST = {}; // 같은 지도를 곧바로 다시 그릴 때(화면 새로 그림) 기울기·방향 그대로, 움직임 없이
+  function okGL() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
+  function pref(k, v) { try { if (v === undefined) return localStorage.getItem('pm_map3d_' + k) !== '0'; localStorage.setItem('pm_map3d_' + k, v ? '1' : '0'); } catch (e) { return v === undefined; } }
+  var KO = { // MapLibre 단추 안내 글을 한글로
+    'NavigationControl.ResetBearing': '북쪽이 위로', 'NavigationControl.ZoomIn': '크게', 'NavigationControl.ZoomOut': '작게',
+    'AttributionControl.ToggleAttribution': '지도 출처', 'AttributionControl.MapFeedback': '지도 의견',
+    'CooperativeGesturesHandler.WindowsHelpText': 'Ctrl 키를 누른 채 바퀴를 굴리면 크게·작게 됩니다',
+    'CooperativeGesturesHandler.MacHelpText': '⌘ 키를 누른 채 바퀴를 굴리면 크게·작게 됩니다',
+    'CooperativeGesturesHandler.MobileHelpText': '두 손가락으로 움직이세요'
+  };
+  var CSS = '.m3sw{display:flex;box-shadow:0 1px 4px rgba(0,0,0,.25)}.m3sw button{font:inherit;font-size:13.5px;font-weight:700;min-height:32px;padding:0 10px;border:1px solid #b9c0c6;background:#fff;color:#2b3640;cursor:pointer}.m3sw button+button{border-left:0}.m3sw button.on{background:#24506b;border-color:#24506b;color:#fff}' +
+    '.m3gl{width:100%;height:100%}.m3on .leaflet-control-container .leaflet-control:not(.m3sw){display:none}.m3ov{position:absolute;inset:0;z-index:800;background:#e9ece8}.m3ov .maplibregl-ctrl-attrib{font-size:11px}' +
+    '.m3ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#24506b;background:rgba(233,236,232,.85);z-index:5}' +
+    '.m3hint{position:absolute;left:8px;bottom:6px;z-index:4;background:rgba(255,255,255,.9);padding:4px 8px;font-size:12.5px;color:#3a4650;pointer-events:none;max-width:70%}' +
+    '.m3lb{font-size:12px;font-weight:700;color:#1d3d52;background:rgba(255,255,255,.86);padding:1px 5px;white-space:nowrap;pointer-events:none}' +
+    '.m3cut{position:absolute;right:10px;top:50px;z-index:4;font:inherit;font-size:12.5px;padding:4px 8px;border:1px solid #b9c0c6;background:rgba(255,255,255,.94);cursor:pointer}';
+  function css() { if (document.getElementById('m3css')) return; var s = document.createElement('style'); s.id = 'm3css'; s.textContent = CSS; document.head.appendChild(s); }
+
+  // Leaflet 위에 그려진 것 → GeoJSON
+  function circlePoly(c, r) { var P = [], n = 48, la = c.lat * Math.PI / 180; for (var i = 0; i <= n; i++) { var a = i / n * 2 * Math.PI; P.push([c.lng + r * Math.sin(a) / (111320 * Math.cos(la)), c.lat + r * Math.cos(a) / 110540]); } return P; }
+  function collect(m) {
+    var F = [], MK = [];
+    m.eachLayer(function (l) {
+      if (l instanceof L.TileLayer || l instanceof L.LayerGroup || !l.options) return;
+      var o = l.options, tt = l.getTooltip && l.getTooltip(), tip = tt ? String(tt.getContent() || '').replace(/<[^>]*>/g, '') : '';
+      var pr = { color: o.color || '#3388ff', fill: o.fillColor || o.color || '#3388ff', fo: o.fill === false ? 0 : (o.fillOpacity == null ? 0.2 : o.fillOpacity), w: o.stroke === false ? 0 : (o.weight == null ? 3 : o.weight), dash: o.dashArray ? 1 : 0, lo: o.opacity == null ? 1 : o.opacity };
+      if (l instanceof L.Circle) { F.push({ type: 'Feature', properties: pr, geometry: { type: 'Polygon', coordinates: [circlePoly(l.getLatLng(), l.getRadius())] } }); return; }
+      if (l instanceof L.CircleMarker) { pr.r = o.radius || 6; F.push({ type: 'Feature', properties: pr, geometry: { type: 'Point', coordinates: [l.getLatLng().lng, l.getLatLng().lat] } }); return; }
+      if (l instanceof L.Polyline) {
+        var g; try { g = l.toGeoJSON(); } catch (e) { return; }
+        if (!g || !g.geometry) return;
+        if (l instanceof L.Polygon && o.h3d > 0) { pr.h = +o.h3d; if (o.fill3d) pr.fill = o.fill3d; }
+        g.properties = pr; F.push(g);
+        if (tip && tt.options.permanent) { var c = l.getBounds().getCenter(); MK.push({ ll: [c.lng, c.lat], html: '<div class="m3lb">' + tip.replace(/[<>&]/g, '') + '</div>' }); }
+        return;
+      }
+      if (l instanceof L.Marker) {
+        var ic = o.icon && o.icon.options || {}, ll = l.getLatLng();
+        MK.push({ ll: [ll.lng, ll.lat], html: ic.html != null ? '<div class="' + (ic.className || '') + '" style="transform:translate(0,0)">' + (typeof ic.html === 'string' ? ic.html : ic.html.outerHTML) + '</div>' : null, z: o.zIndexOffset || 0, click: l });
+      }
+    });
+    return { type: 'FeatureCollection', features: F, mk: MK };
+  }
+  function inPoly(x, y, R) { var c = false; for (var i = 0, j = R.length - 1; i < R.length; j = i++) { var a = R[i], b = R[j]; if ((a[0] > y) !== (b[0] > y) && x < (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]) + a[1]) c = !c; } return c; } // R: [[위도,경도]…], x=경도 y=위도
+
+  function attach(m, opts) {
+    opts = opts || {}; css();
+    var C = m.getContainer(), key = opts.key || 'map', st = { on: false, gl: null, ov: null, mk: [], t: 0 };
+    var sw = L.control({ position: opts.pos || 'topright' });
+    sw.onAdd = function () {
+      var d = L.DomUtil.create('div', 'm3sw leaflet-control');
+      d.innerHTML = '<button type="button" data-v="0" class="on">평면 2D</button><button type="button" data-v="1">입체 3D</button>';
+      L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+      d.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; api.set(b.dataset.v === '1', true); });
+      return d;
+    };
+    sw.addTo(m);
+    function mark() { var d = sw.getContainer(); if (d) [].forEach.call(d.querySelectorAll('button'), function (b) { b.classList.toggle('on', (b.dataset.v === '1') === st.on); }); C.classList.toggle('m3on', st.on); }
+    function baseOf() {
+      var sat = false, lbl = false;
+      m.eachLayer(function (l) { if (l instanceof L.TileLayer && l._url) { if (/World_Imagery/.test(l._url)) sat = true; if (/Reference\/World_Transportation/.test(l._url)) lbl = true; } });
+      return { sat: sat, lbl: lbl };
+    }
+    function style(b) {
+      var S = {
+        version: 8,
+        sources: {
+          base: b.sat ? { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 19, attribution: '위성 사진 © Esri, Maxar, Earthstar Geographics' }
+            : { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 19, attribution: '© OpenStreetMap' },
+          ofm: { type: 'vector', url: 'https://tiles.openfreemap.org/planet', attribution: '건물 입체 © OpenFreeMap · OpenStreetMap' },
+          ov: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
+        },
+        layers: [{ id: 'base', type: 'raster', source: 'base', paint: b.sat ? {} : { 'raster-saturation': -0.35 } }]
+      };
+      if (b.lbl) { S.sources.lbl = { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 19 }; S.layers.push({ id: 'lbl', type: 'raster', source: 'lbl', paint: { 'raster-opacity': 0.7 } }); }
+      S.layers.push(
+        { id: 'ov-fill', type: 'fill', source: 'ov', filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['!', ['has', 'h']]], paint: { 'fill-color': ['get', 'fill'], 'fill-opacity': ['get', 'fo'] } },
+        { id: 'bld', type: 'fill-extrusion', source: 'ofm', 'source-layer': 'building', minzoom: 13, paint: { 'fill-extrusion-color': b.sat ? '#d8d2c6' : '#ddd6ca', 'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 9], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': b.sat ? 0.8 : 0.9, 'fill-extrusion-vertical-gradient': true } },
+        { id: 'ov-line', type: 'line', source: 'ov', filter: ['all', ['!=', ['geometry-type'], 'Point'], ['==', ['get', 'dash'], 0], ['>', ['get', 'w'], 0]], layout: { 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': ['get', 'w'], 'line-opacity': ['get', 'lo'] } },
+        { id: 'ov-dash', type: 'line', source: 'ov', filter: ['all', ['!=', ['geometry-type'], 'Point'], ['==', ['get', 'dash'], 1]], paint: { 'line-color': ['get', 'color'], 'line-width': ['get', 'w'], 'line-dasharray': [2, 2] } },
+        { id: 'ov-ext', type: 'fill-extrusion', source: 'ov', filter: ['has', 'h'], paint: { 'fill-extrusion-color': ['get', 'fill'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': 0, 'fill-extrusion-opacity': 0.96, 'fill-extrusion-vertical-gradient': true } },
+        { id: 'ov-pt', type: 'circle', source: 'ov', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': ['get', 'r'], 'circle-color': ['get', 'fill'], 'circle-opacity': ['get', 'fo'], 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': ['get', 'w'], 'circle-pitch-alignment': 'map' } }
+      );
+      return S;
+    }
+    function sync() { // 2D에 그려진 것을 3D로 옮김
+      if (!st.gl || !st.gl.getSource('ov')) return;
+      var g = collect(m); st.gl.getSource('ov').setData({ type: 'FeatureCollection', features: g.features });
+      st.mk.forEach(function (x) { x.remove(); }); st.mk = [];
+      g.mk.forEach(function (k) {
+        var mk;
+        if (k.html) { var el = document.createElement('div'); el.innerHTML = k.html; el = el.firstChild; if (k.click) { el.style.cursor = 'pointer'; el.addEventListener('click', function (e) { e.stopPropagation(); k.click.fire('click'); }); } mk = new maplibregl.Marker({ element: el, anchor: 'center' }); }
+        else mk = new maplibregl.Marker({ color: '#c0392b' });
+        mk.setLngLat(k.ll).addTo(st.gl); if (k.z > 0 && mk.getElement()) mk.getElement().style.zIndex = 2; st.mk.push(mk);
+      });
+      cut();
+    }
+    function cut() { // 계획 구역 안의 지금 건물 숨기기
+      var gl = st.gl; if (!gl || !opts.cut || !gl.getLayer('bld')) return;
+      var R = (opts.cut() || []).filter(function (r) { return r && r.length > 2; });
+      if (!R.length || st.keep) { gl.setFilter('bld', null); return; }
+      var ids = {}, fs; try { fs = gl.querySourceFeatures('ofm', { sourceLayer: 'building' }); } catch (e) { return; }
+      fs.forEach(function (f) {
+        if (f.id == null) return; var g = f.geometry, ring = g.type === 'Polygon' ? g.coordinates[0] : g.type === 'MultiPolygon' ? g.coordinates[0][0] : null; if (!ring) return;
+        var x = 0, y = 0; ring.forEach(function (p) { x += p[0]; y += p[1]; }); x /= ring.length; y /= ring.length;
+        if (R.some(function (r) { return inPoly(x, y, r); })) ids[f.id] = 1;
+      });
+      var L0 = Object.keys(ids).map(Number);
+      gl.setFilter('bld', L0.length ? ['!', ['in', ['id'], ['literal', L0]]] : null);
+    }
+    function on() {
+      if (st.gl || st.busy) return; if (!okGL()) { if (st.user) alert('이 기기에서는 입체 지도를 그릴 수 없습니다.'); api.set(false); return; }
+      st.busy = 1;
+      var ov = document.createElement('div'); ov.className = 'm3ov'; ov.innerHTML = '<div class="m3gl"></div><div class="m3ld">입체 지도를 불러오는 중…</div>'; C.appendChild(ov); st.ov = ov; // MapLibre가 자기 상자를 relative로 바꾸므로 안쪽 상자에 그림
+      L.DomEvent.disableClickPropagation(ov); L.DomEvent.disableScrollPropagation(ov);
+      ['pointerdown', 'mousedown', 'touchstart', 'dblclick', 'keydown'].forEach(function (t) { ov.addEventListener(t, function (e) { e.stopPropagation(); }); });
+      ml().then(function () {
+        st.busy = 0; if (!st.on || st.ov !== ov) return;
+        var c = m.getCenter(), z = m.getZoom() - 1, coop = !(m.scrollWheelZoom && m.scrollWheelZoom.enabled());
+        var lv = LAST[key] && Date.now() - LAST[key].t < 180000 ? LAST[key] : null;
+        var gl = new maplibregl.Map({ container: ov.querySelector('.m3gl'), style: style(baseOf()), center: [c.lng, c.lat], zoom: lv ? z + 0.35 : z, pitch: lv ? lv.p : 0, bearing: lv ? lv.b : 0, maxPitch: 75, attributionControl: false, cooperativeGestures: coop, locale: KO, dragRotate: true, pitchWithRotate: true });
+        st.gl = gl;
+        gl.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-left'); gl.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
+        gl.on('load', function () {
+          var ld = ov.querySelector('.m3ld'); if (ld) ld.remove();
+          sync();
+          var h = document.createElement('div'); h.className = 'm3hint';
+          h.textContent = (matchMedia('(pointer:coarse)').matches ? '두 손가락으로 돌리기·기울이기' : '오른쪽 버튼으로 끌면 돌리기·기울이기') + ' · 주변 건물은 공개 지도 자료(빠진 건물 있음)';
+          ov.appendChild(h);
+          [].forEach.call(ov.querySelectorAll('.maplibregl-compact-show'), function (e) { e.classList.remove('maplibregl-compact-show'); }); // 출처는 ⓘ 눌러 보기
+          if (opts.cut) { var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'm3cut'; cb.textContent = '구역 안 지금 건물 보이기'; cb.onclick = function () { st.keep = !st.keep; cb.textContent = st.keep ? '구역 안 지금 건물 숨기기' : '구역 안 지금 건물 보이기'; cut(); }; ov.appendChild(cb); }
+          if (!lv) gl.easeTo({ pitch: opts.pitch || 58, bearing: opts.bearing == null ? -18 : opts.bearing, zoom: z + 0.35, duration: 1100 });
+        });
+        gl.on('idle', function () { if (st.gl === gl) { clearTimeout(st.ct); st.ct = setTimeout(cut, 60); } });
+        gl.on('error', function () {}); // 바탕 조각 하나가 안 와도 멈추지 않게
+        if (window.ResizeObserver) { st.ro = new ResizeObserver(function () { if (st.gl) st.gl.resize(); }); st.ro.observe(C); }
+      }, function () { st.busy = 0; if (st.user) alert('입체 지도를 불러오지 못했습니다 (인터넷 확인).'); api.set(false); });
+    }
+    function off() {
+      if (st.gl) { try { LAST[key] = { p: st.gl.getPitch(), b: st.gl.getBearing(), t: Date.now() }; } catch (e) {} try { var c = st.gl.getCenter(); m.setView([c.lat, c.lng], Math.round((st.gl.getZoom() + 1) * 4) / 4, { animate: false }); } catch (e) {} st.mk.forEach(function (x) { x.remove(); }); st.mk = []; try { st.gl.remove(); } catch (e) {} st.gl = null; }
+      if (st.ro) { st.ro.disconnect(); st.ro = null; }
+      if (st.ov && st.ov.parentNode) st.ov.parentNode.removeChild(st.ov); st.ov = null;
+      setTimeout(function () { try { m.invalidateSize(); } catch (e) {} }, 0);
+    }
+    var api = {
+      set: function (v, user) { v = !!v; st.user = !!user; if (user) pref(key, v); if (v === st.on) return; st.on = v; mark(); if (v) on(); else off(); },
+      refresh: function () { if (st.gl) { clearTimeout(st.t); st.t = setTimeout(sync, 80); } },
+      get on() { return st.on; }
+    };
+    m.on('layeradd layerremove', function (e) { if (!(e.layer instanceof L.TileLayer)) api.refresh(); });
+    m.on('unload', function () { off(); });
+    if (pref(key) && (!opts.allow || opts.allow())) api.set(true);
+    return api;
+  }
+  window.MAP3DL = { attach: attach };
 })();
 
 
@@ -3814,6 +3989,7 @@ function rtMapGo(){var el=$("rtMap");if(!el)return;rtLeaflet(function(){el=$("rt
  var rtSame=function(n){return String(n).replace(/\s*\(.*?\)|\s*(재건축|재개발)|구역|\s/g,"")},rtZN=rtZones().map(function(z){return rtSame(z.n)});
  if(RT_CTX)RT_CW.forEach(function(c){if(rtZN.indexOf(rtSame(c.n))>=0)return;L.marker([c.lat,c.lng],{icon:L.divIcon({className:"",html:'<div class="rtCtx s'+c.p+'"><i></i>'+esc(c.n.replace(/\s*\(.*\)/,""))+'</div>',iconSize:null}),zIndexOffset:-200}).addTo(m).on("click",function(){toast(c.n+" · "+c.t+" · "+RT_PH[c.p-1]+" — "+c.s+(c.b?" · 시공 "+c.b:"")+(c.g?" · 최근 고시 "+c.g[0]+" "+c.g[1]:"")+(c.a?" (위치는 동 기준 대략)":""))})});
  if(RT_MV){m.setView(RT_MV.c,RT_MV.z);RT_MV=null}else if(near.length>1)m.fitBounds(near,{padding:[40,40]});else m.setView(near[0]||[35.18,129.07],near.length?14:11);
+ if(window.MAP3DL)MAP3DL.attach(m,{key:"rt",allow:function(){return!RT_PICK}});
  m.on("click",function(e){if(!RT_PICK)return;var p={lat:+e.latlng.lat.toFixed(5),lng:+e.latlng.lng.toFixed(5)};if(RT_PICK==="ref"&&RT_SEL>=0){RT.refs[RT_SEL].lat=p.lat;RT.refs[RT_SEL].lng=p.lng;toast("구역 위치를 정했습니다")}else if(RT_ON){nlSet({loc:p,addr:"지도에서 고른 곳"});toast("고른 곳 근처 비례율입니다");rtRgeo(p)}else{RT.loc=p;toast("현장 위치를 정했습니다")}RT_PICK=false;RT_MV={c:RT_ON?[p.lat,p.lng]:m.getCenter(),z:RT_ON?Math.min(m.getZoom(),13):m.getZoom()};rtKeep();rtDraw()})})}
 var RT_SA=false;
 function rtSaved(L){var P=rtPresets(),h=`<div class="rtFl"><div class="rtBar"><button class="btn p" onclick="rtSaveAs()">💾 지금 안을 저장하기</button></div><b>저장한 안 · 비교 기준 (${(L.saved||[]).length+P.length}개)</b><p class="sm">「변경 전」으로 고른 안과 비교해서 증감이 나오고, 인쇄 첫 장(변동 보고)이 만들어집니다.</p><div class="rtList">`;
@@ -4232,7 +4408,7 @@ window.addEventListener("popstate",function(e){if(window.__zoneBack){var f=windo
 function zoneArea(V){var R=6378137,t=Math.PI/180,A=0;for(var i=0;i<V.length;i++){var a=V[i],b=V[(i+1)%V.length];A+=(b[1]-a[1])*t*(2+Math.sin(a[0]*t)+Math.sin(b[0]*t))}return Math.abs(A*R*R/2)}
 function zoneTg(btn){var box=btn.parentNode.querySelector(".zoneBox"),s=SITES.filter(function(x){return x.name===btn.dataset.n})[0];if(!box||!s)return;var on=box.hidden;box.hidden=!on;btn.textContent=on?"🗺 정비구역 경계 접기 ▲":"🗺 정비구역 경계 보기 ▼";if(!on||box.dataset.ok)return;box.dataset.ok=1;
  box.innerHTML='<div class="zoneWrap"><div class="zoneMap"></div><button type="button" class="btn zoneFs" onclick="zoneFull(this)">⛶ 전체 화면</button></div><div class="sm">빨간 선 = 정비구역 경계 (지도로 잰 넓이 약 '+Math.round(zoneArea(s.zone)).toLocaleString()+'㎡) · '+esc(s.zoneSrc||"")+'</div>';
- rtLeaflet(function(){var m=L.map(box.querySelector(".zoneMap"),{scrollWheelZoom:false});box._map=m;L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);var p=L.polygon(s.zone,{color:"#d00",weight:3,fillColor:"#f33",fillOpacity:.12}).addTo(m).bindTooltip(nm(s)+" 정비구역",{sticky:true});box._pg=p;m.fitBounds(p.getBounds().pad(.15))})}
+ rtLeaflet(function(){var m=L.map(box.querySelector(".zoneMap"),{scrollWheelZoom:false});box._map=m;L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);var p=L.polygon(s.zone,{color:"#d00",weight:3,fillColor:"#f33",fillOpacity:.12}).addTo(m).bindTooltip(nm(s)+" 정비구역",{sticky:true});box._pg=p;m.fitBounds(p.getBounds().pad(.15));if(window.MAP3DL)box._m3=MAP3DL.attach(m,{key:"zone"})})}
 function mapView(){var L=SITES.map(function(s,i){return{s:s,i:i,q:mapQ(s)}}).filter(function(x){return x.q});
  return'<div class="card"><h3>🗺 현장 지도</h3><p class="sm">현장을 누르면 카카오맵에서 그 위치가 열립니다. 폰에서는 카카오맵 앱으로 열립니다.</p><p><button class="btn p" onclick="allCopy()">📋 전체 현장 현황 복사 (카톡용)</button></p>'+
   (function(){var G={},O=[];L.forEach(function(x){var d=sido(x.s),k=d?d[0]:(isSite(x.s)?"지역 미상":"기타 업무");if(!G[k]){G[k]=[];O.push(k)}G[k].push(x)});O.sort(function(a,b){return(/기타|미상/.test(a)?1:0)-(/기타|미상/.test(b)?1:0)});
