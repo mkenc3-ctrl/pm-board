@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><script>(function(){var V="1798641873328";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><script>(function(){var V="1798684486285";fetch("ver.txt?n="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem("pm_ver")!==t){sessionStorage.setItem("pm_ver",t);location.replace(location.pathname+"?v="+t)}}).catch(function(){})})()</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0e1013"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PM업무관리</title>
 <link rel="icon" href="앱/icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -4161,7 +4161,7 @@ function render(){
  $("catTag").textContent=catOf(S());$("catTag").className="cat c"+CATS.indexOf(catOf(S()));
  var BV=/^(전체|일정|올리기|연락처|명함|직원|현장삭제|가설계|보고서|사진|사용법|찾기|경비|비례율|주변 비례율|전국 정비사업|PM업무|지도|최근문서|비교표)$/.test(view);$("tabs").hidden=BV;$("catTag").hidden=BV;$("tabs").innerHTML=TABS.filter(function(t){return t[0]!=="전체"}).map(function(t){return'<button class="'+(t[0]===view?"on":"")+'" onclick="go(\''+t[0]+'\')"><b>'+(window.icSvg&&TABI[t[0]]?icSvg(TABI[t[0]]):t[1])+'</b>'+t[0]+'</button>'}).join("");
  $("side").innerHTML=side();$("curName").textContent=view==="전체"?"":BV?({PM업무:"PM 업무",현장삭제:"현장 삭제",올리기:"여기에 올리기",찾기:"전체 찾기",경비:"경비·입금",사진:"사진첩"}[view]||view):nm(S());
- softHTML($("main"),{전체:overview,홈:home,단계:stages,서류:docs,결과:results,기록:logs,일정:bdSched,올리기:bdPost,연락처:contacts,명함:function(){return window.BC?BC.view():""},직원:function(){return window.SF?SF.view():""},현장삭제:sdView,가설계:function(){return window.BZ?BZ.view():""},보고서:report,사진:album,사용법:help,찾기:findAll,경비:expView,비례율:rtView,"주변 비례율":rtNearView,"전국 정비사업":nzView,PM업무:pmView,집계:cntView,지도:mapView,최근문서:rcView,비교표:cmpView}[view]());bdThumbs();
+ softHTML($("main"),{전체:overview,홈:home,단계:stages,서류:docs,결과:results,기록:logs,일정:bdSched,올리기:bdPost,연락처:contacts,명함:function(){return window.BC?BC.view():""},직원:function(){return window.SF?SF.view():""},현장삭제:sdView,가설계:function(){return window.BZ?BZ.view():""},보고서:report,사진:album,사용법:help,찾기:findAll,경비:expView,비례율:rtView,"주변 비례율":rtNearView,"전국 정비사업":nzView,PM업무:pmView,집계:cntView,동의서정리:function(){return window.SCJ?SCJ.view():""},지도:mapView,최근문서:rcView,비교표:cmpView}[view]());bdThumbs();
  if(BD.pre){var ps=$(view==="일정"?"evS":"poS");if(ps){ps.value=BD.pre;BD.pre=""}}
  else if(view==="올리기"||view==="경비"){var pz=$(view==="경비"?"exS":"poS"),ls=lastSite();if(pz&&!pz.value&&ls&&[].some.call(pz.options,function(x){return x.value===ls}))pz.value=ls}
  $("backB").hidden=(depth===0&&view==="전체");
@@ -4354,6 +4354,16 @@ function cntGoal(r){var G=[["과반 (1/2 초과)",1,2,1],["2/3 이상",2,3,0],["
   '<p class="sm">참고용 — 필요한 동의율은 사업 종류·단계(입안 제안·추진위·조합설립 등)마다 다르고 토지면적 요건이 따로 있을 수 있으니 법령·조례로 확인하세요.</p></div>'}
 function cntGoalSet(){var v=$("goalIn").value;try{localStorage.setItem("pm_goal",v)}catch(e){}render()}
 // 1. 미동의자 명단
+// ── 스캔 동의서 읽어 받음 표시 (2026-12-31) — 조합ONE과 같은 부품(scanname.js). 읽기는 이 PC 안에서만 ──
+function scnPm(r){if(!window.SCN||!SERVER)return"";var L=(r.notAgree||[]),used={},R=L.map(function(x,i){var n=/^\d+$/.test(String(x.no).trim())?+x.no:900000+i;if(used[n])n=900000+i;used[n]=1;return{no:n,mno:String(x.no),name:x.names.join("·"),names:x.names,jibun:(String(x.addr||"").match(/\d+-\d+/)||[""])[0],phone:x.tel||"",x:x}});
+ SCN.init({roster:function(){return R},tenant:"pm-"+CNT.site,esc:esc,toast:toast,zip:function(){return window.JSZip?Promise.resolve(window.JSZip):new Promise(function(ok,no){var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";s.onload=function(){ok(window.JSZip)};s.onerror=function(){no(new Error("압축 도구를 불러오지 못했습니다"))};document.head.appendChild(s)})},other:"조합ONE",applyName:"받음 표시하기",
+  base:function(){var m=rcvOf(),c=R.filter(function(y){return m[y.mno]}).length;return{n:r.total,a:r.agree+c,kind:ccKind(S()),has:function(y){return!!m[y.mno]}}},
+  part:function(y){return y.x.all>1},
+  can:function(k){return k===(SS().scnk||"")},canMsg:"위 「지금 받는 동의서」와 종류가 달라 보기만 합니다.",
+  apply:function(k,A){var a=rcvAll(),m=a[CNT.site]=a[CNT.site]||{},n=0,co=0;A.forEach(function(y){if(y.x.all>1){co++;return}m[y.mno]=today();n++});try{localStorage.setItem("pm_rcv",JSON.stringify(a))}catch(e){}setTimeout(render,0);return n+"명을 받음으로 표시했습니다."+(co?" 공유자가 있는 "+co+"곳은 전원 동의서를 확인하고 직접 표시하세요.":"")}});
+ setTimeout(function(){SCN.mount()},0);
+ return'<div class="card"><h3>스캔 동의서 읽어 받음 표시하기</h3><p class="sm">아직 동의서를 못 받은 '+L.length+'명과 맞춥니다. 이미 받은 사람의 동의서는 못 찾은 것으로 나옵니다.</p><label>지금 받는 동의서 <select onchange="SS().scnk=this.value;save();SCN.redraw()"><option value="">고르세요</option>'+[["c122","정비구역 지정 제안 동의서"],["c4","추진위원회 구성 동의서"],["c6","조합설립 동의서"],["c2","신탁업자 지정 동의서"],["c12","사업시행자 지정 동의서"]].map(function(o){return'<option value="'+o[0]+'"'+(SS().scnk===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></label></div>'+SCN.html()}
+function ccKind(s){return/재건축/.test((s.role||"")+" "+(s.kind||"")+" "+(s.name||""))?"재건축":"재개발"}
 function cntNa(r){var L=r.notAgree||[];if(!L.length)return'<div class="card"><h3>✅ 미동의자 없음</h3></div>';
  var FL=naApply(L),show=CNT.all?FL:FL.slice(0,30);
  return'<div class="card"><h3>📝 미동의자 명단 '+L.length+'명</h3><p class="sm">동의서를 아직 못 받은 번호입니다. 공유자는 못 받은 사람 이름만 적었습니다.</p>'+
@@ -4536,6 +4546,7 @@ function bxInner(s,mini){var b=boxOf(s)||[],g=bxGroups(b),ck=BOXK[s.name]||"",SE
 function bxMoreBtn(n){return'<button class="btn bxMore" onclick="BOXALL[S().name]=1;var l=$(\'boxList\');if(l)l.innerHTML=bxListOf(S())">▾ 나머지 '+n+'건 더 보기</button>'}
 function bxList(s,ck,L,N,mini){var full=BOXALL[s.name],pin=L.some(function(f){return(N.files[bxKey(f)]||{}).p}),
   hd='<div class="bxh">'+(ck?bxIc(ck)+' '+esc(bxName(ck))+(ck===MTG_CAT?' 파일':''):'🕘 최근 넣은 순서')+' <span>'+L.length+'건'+(pin?' · 📌 고정 먼저':'')+' · 새것부터</span></div>';
+ if(SERVER&&window.SCJ&&!mini&&/^06/.test(ck||""))hd+='<div class="clAll"><button class="btn p" onclick="SCJ.open()">동의서·신분증 스캔 정리 / 구청 서식 채우기</button></div>';
  if(SERVER&&ck&&!mini&&!/^06/.test(ck)&&ck!=="_지난판"&&ck.charAt(0)!=="@"&&L.some(function(f){return f.file&&!(N.files[bxKey(f)]||{}).c&&!(f.size>CLMAX)&&!CLVID.test(f.name)}))hd+='<div class="clAll"><button class="btn" onclick="clUpAll(this.dataset.s,this.dataset.k)" data-s="'+esc(s.name)+'" data-k="'+esc(ck)+'">📱 이 칸 파일 폰에도 올리기</button> <span class="sm">암호 걸어 올림 · 60MB까지 · 폰 파일 '+clMB(clUsed())+' / 250MB'+(clUsed()>=CLWARN?' <b class="unp">한도에 가까움 — 오래된 파일 내려 주세요</b>':'')+'</span></div>';
  if(!L.length)return hd+'<div class="empty sm">'+(ck?'이 칸에는 아직 파일이 없습니다.'+(window.__AT?'':' 「📂 문서함 폴더 열기」에서 「'+esc(ck)+'」 폴더에 넣으면 바로 보입니다.'):'아직 넣은 문서가 없습니다.'+(window.__AT?' 사무실 PC의 문서함 폴더에 넣으면 여기에도 보입니다.':' 「📂 문서함 폴더 열기」를 눌러 계약서·공문 등을 해당 칸 폴더에 넣으면 바로 보입니다.'))+'</div>';
  if(!ck){var M=L.slice(0,full?300:mini?5:12);return hd+M.map(boxRow).join("")+(L.length>M.length?bxMoreBtn(L.length-M.length):"")}
@@ -4810,7 +4821,7 @@ function cntView(){if(!CNT)return'<div class="card"><div class="empty">문서함
  if(r.dupPerson.length)warn.push(["같은 이름·생년월일이 다른 번호에 "+r.dupPerson.length+"건","한 사람이 토지·건물을 따로 가진 경우가 많아 그대로 둡니다. 같은 물건인데 번호만 나뉘었으면 합치세요",r.dupPerson.slice(0,30).map(function(x){return x.name+"("+x.nos.join("·")+"번)"}).join(", ")+(r.dupPerson.length>30?" …":"")]);
  h+='<div class="bzk"><div><small>토지등소유자</small><b>'+r.total+'명</b></div><div><small>동의</small><b>'+r.agree+'명</b></div><div><small>동의율</small><b>'+r.rate.toFixed(2)+'%</b></div><div><small>미동의</small><b>'+(r.total-r.agree)+'명</b></div></div>'+
   '<p class="sm">기준: 같은 조합원번호 = 1명 · 공유자는 전원 동의해야 동의 · 한 사람이 여러 필지면 한 줄만 표시돼도 동의 · 「소유권대지권」 줄은 뺌</p>'+
-  '<button class="btn p" onclick="cntCopy()">📋 결과 복사</button> <button class="btn" onclick="cntPrint()">🖨 인쇄</button> <button class="btn" onclick="cntRep()">📑 보고서 엑셀</button> <button class="btn" onclick="openDoc(this,0)" data-f="'+esc(CNT.file)+'" data-r="0">명부 열기</button></div>'+cntGoal(r)+cntNa(r)+cntAddr(r)+cntKind(r)+cntCmpBox()+cntHistBox();
+  '<button class="btn p" onclick="cntCopy()">📋 결과 복사</button> <button class="btn" onclick="cntPrint()">🖨 인쇄</button> <button class="btn" onclick="cntRep()">📑 보고서 엑셀</button> <button class="btn" onclick="openDoc(this,0)" data-f="'+esc(CNT.file)+'" data-r="0">명부 열기</button>'+(window.SCJ?' <button class="btn" onclick="SCJ.open()">동의서·신분증 스캔 정리</button>':'')+'</div>'+cntGoal(r)+scnPm(r)+cntNa(r)+cntAddr(r)+cntKind(r)+cntCmpBox()+cntHistBox();
  h+='<div class="card"><h3>'+(warn.length?'⚠ 확인할 곳 '+warn.length+'가지':'✅ 확인할 곳 없음')+'</h3>'+warn.map(function(w){return'<div class="bxs"><div class="bxh">'+esc(w[0])+'</div><p class="sm" style="margin:4px 0">'+esc(w[1])+'</p>'+(w[2]?'<p style="margin:2px 0 8px;font-size:15px;line-height:1.6">'+esc(w[2])+'</p>':'')+'</div>'}).join("")+'</div>';
  return h}
 function cntCopy(){var p=copyText(cntText(CNT.res,nm(S())));if(p&&p.then)p.then(function(){toast("복사했습니다 — 카톡에 붙여 넣기")});else toast("복사했습니다")}
